@@ -76,6 +76,6 @@ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObser
  },{passive:true});
 }
 ;(()=>{const line=root.querySelector('.timeline6');if(!line||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const o=new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){line.classList.add('timeline-reveal');o.disconnect()}}},{threshold:.25});o.observe(line)})()
-;(()=>{const root=root.querySelector('.scenario9');if(!root)return;const buttons=[...root.querySelectorAll('[data-mode]')];for(const btn of buttons){btn.addEventListener('click',()=>{const manual=btn.dataset.mode==='manual';root.classList.toggle('is-manual',manual);buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)))})}})()
+;(()=>{const scenario=root.querySelector('.scenario9');if(!scenario)return;const buttons=[...scenario.querySelectorAll('[data-mode]')];for(const btn of buttons){btn.addEventListener('click',()=>{const manual=btn.dataset.mode==='manual';scenario.classList.toggle('is-manual',manual);buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)))})}})()
 
 })();
