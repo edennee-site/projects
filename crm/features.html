@@ -505,14 +505,16 @@ var IC={doc:'<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>',ok:'<path d="M
 var svg=function(n,s){return '<svg class="ic" viewBox="0 0 24 24" style="width:'+(s||16)+'px;height:'+(s||16)+'px">'+IC[n]+'</svg>'};
 
 
+/* эти блоки страницы идут ниже кода, поэтому ждём, пока они появятся */
+function ready(f){var n=0;(function g(){if(document.querySelector('.icorp-crm-v17 #flow .flow9-tabs button')&&document.querySelector('.icorp-crm-v17 #when'))f();else if(++n<80)setTimeout(g,200)})()}
 /* блок «Готовая CRM больше не подходит»: картинка мягко выезжает снизу при прокрутке */
-(function(){var img=document.querySelector('.icorp-crm-v17 #when .need-visual img');if(!img)return;var box=img.closest('.need-main')||img.parentNode,tk=false;
+ready(function(){var img=document.querySelector('.icorp-crm-v17 #when .need-visual img');if(!img)return;var box=img.closest('.need-main')||img.parentNode,tk=false;
  img.style.willChange='transform';img.style.transition='transform .25s linear';
  function upd(){tk=false;var r=box.getBoundingClientRect(),vh=innerHeight;var p=Math.min(1,Math.max(0,(vh-r.top)/(vh*.85)));var e=1-Math.pow(1-p,3);img.style.transform='translate3d(0,'+((1-e)*70).toFixed(1)+'px,0) scale('+(1.06-.06*e).toFixed(3)+')'}
- addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd()})();
+ addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd()});
 
 /* блок «Путь заявки»: автопрокрутка этапов по 4 секунды, индикатор, оживление сцены */
-(function(){var sec=document.querySelector('.icorp-crm-v17 #flow');if(!sec)return;var tabs=[].slice.call(sec.querySelectorAll('.flow9-tabs button'));var scene=sec.querySelector('.flow9-scene');if(tabs.length<2||!scene)return;
+ready(function(){var sec=document.querySelector('.icorp-crm-v17 #flow');if(!sec)return;var tabs=[].slice.call(sec.querySelectorAll('.flow9-tabs button'));var scene=sec.querySelector('.flow9-scene');if(tabs.length<2||!scene)return;
  var st=document.createElement('style');st.textContent='#allrecords #flow .flow9-tabs button{position:relative;overflow:hidden}'+
  '#allrecords #flow .efl-pr{position:absolute;left:28px;right:28px;bottom:10px;height:3px;border-radius:3px;background:rgba(14,177,138,.14);overflow:hidden;opacity:0;transition:opacity .3s;pointer-events:none}'+
  '#allrecords #flow .efl-pr i{display:block;height:100%;width:100%;background:#0EB18A;transform:scaleX(0);transform-origin:left}'+
@@ -556,10 +558,10 @@ var svg=function(n,s){return '<svg class="ic" viewBox="0 0 24 24" style="width:'
  (function loop(now){requestAnimationFrame(loop);var a=active();tabs.forEach(function(b,i){var p=b.querySelector('.efl-pr');p.classList.toggle('on',auto&&i===a);if(i===a&&auto)p.firstChild.style.transform='scaleX('+Math.min(1,(now-t0)/D)+')'});
   if(!auto||!seen||document.hidden){t0=now-Math.min(now-t0,D*.999)*(auto&&seen?1:0)-(auto?0:0);return}
   if(now-t0>=D){t0=now;tabs[(a+1)%tabs.length].click()}})(performance.now());
-})();
+});
 /* блок «Когда нужна CRM»: вместо галочек смысловые иконки */
-(function(){var L=document.querySelectorAll('.icorp-crm-v17 #when .need-list article>span');var N=['db','plug','coin','flow','srv'];
- [].forEach.call(L,function(s,i){if(N[i])s.innerHTML='<svg class="crm-check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[N[i]]+'</svg>'})})();
+ready(function(){var L=document.querySelectorAll('.icorp-crm-v17 #when .need-list article>span');var N=['db','plug','coin','flow','srv'];
+ [].forEach.call(L,function(s,i){if(N[i])s.innerHTML='<svg class="crm-check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[N[i]]+'</svg>'})});
 
 var q=function(r,s){return r.querySelector(s)},qa=function(r,s){return [].slice.call(r.querySelectorAll(s))};
 var setT=function(e,v){if(e&&e.textContent!==v)e.textContent=v};
