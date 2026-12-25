@@ -44,9 +44,9 @@
 .ec3-ac a.bt{background:var(--gt);color:#fff!important}.ec3-ac a.bt:hover{background:var(--gd)}
 @media (max-width:959px){
  #allrecords .ec3{padding:1.1em 1em 1.3em}
- .ec3-tabs{gap:.2em}.ec3-tabs button{flex-direction:column;gap:.35em;font-size:.62em;white-space:normal;line-height:1.2;text-align:center}
+ #allrecords .ec3 .ec3-tabs{gap:.15em}#allrecords .ec3 .ec3-tabs button{flex-direction:column;gap:.4em;font-size:10px;letter-spacing:0;white-space:normal;line-height:1.15;text-align:center;padding:.2em .1em .9em;min-width:0;word-break:normal;hyphens:auto}#allrecords .ec3 .ec3-tabs button i,#allrecords .ec3 .ec3-tabs button i svg{width:16px;height:16px}
  .ec3-hd b{font-size:1em}
- .ec3-st{height:13em;margin:0 -1em}
+ .ec3-st{height:16em;margin:0 -1em}
  .ec3-vd>div{padding:0 .3em}.ec3-vd b{font-size:.8em;text-align:left}
  .ec3-ac a{min-width:0;width:94%;font-size:.6em;padding:0 .4em;white-space:normal;text-align:center}
 }
@@ -119,7 +119,7 @@ function build(){
  var cam=new H.OrthographicCamera(-1,1,1,-1,.1,400),vw=1,vh=1,st=$('ec3St'),v=new H.Vector3();
  function size(){var r=st.getBoundingClientRect();vw=Math.max(1,Math.round(r.width));vh=Math.max(1,Math.round(r.height));R.setPixelRatio(Math.min(devicePixelRatio||1,mob?1:1.25)*ql);R.setSize(vw,vh,false)}
  var ql=1;function slow(){if(ql>.7){ql*=.85;size()}}
- function shot(){var hw=(SEP+(vw<600?5.8:4.6)),hh=hw*vh/vw;if(hh<6.4){hh=6.4;hw=hh*vw/vh}cam.left=-hw;cam.right=hw;cam.top=hh;cam.bottom=-hh;var el=.58,d=80;cam.position.set(Math.sin(AZ)*Math.cos(el)*d,2.2+Math.sin(el)*d,Math.cos(AZ)*Math.cos(el)*d);cam.lookAt(0,2.2,0);cam.updateProjectionMatrix();cam.updateMatrixWorld()}
+ function shot(){var hw=(SEP+(vw<600?4.4:4.6)),hh=hw*vh/vw;if(hh<(vw<600?5.2:6.4)){hh=vw<600?5.2:6.4;hw=hh*vw/vh}cam.left=-hw;cam.right=hw;cam.top=hh;cam.bottom=-hh;var el=.58,d=80;cam.position.set(Math.sin(AZ)*Math.cos(el)*d,2.2+Math.sin(el)*d,Math.cos(AZ)*Math.cos(el)*d);cam.lookAt(0,2.2,0);cam.updateProjectionMatrix();cam.updateMatrixWorld()}
  function scr(dz,x,y,z){v.set(x,y,z).applyMatrix4(dz.g.matrixWorld).project(cam);return [(v.x*.5+.5)*vw,(.5-v.y*.5)*vh]}
  function pose(dz,s,x,gt){var sd=dz.side;
   /* запуск: готовая встаёт сразу, своя собирается дольше, но своей формы */
