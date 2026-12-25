@@ -2,7 +2,7 @@
 <style>
 #allrecords #icorp-erp-v13 #erp .e2{--gt:#0EB18A;--gd:#0C6F58;--gl:#E8F8F2;--tx:#252525;--tx2:#767676;position:relative;margin-top:2.6em;border-radius:1.6em;background:#F3F6F4;overflow:hidden;font-family:'Circle',Arial,sans-serif;color:var(--tx)}
 #allrecords #icorp-erp-v13 #erp .e2 *{box-sizing:border-box}
-#allrecords #icorp-erp-v13 #erp .e2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);align-items:center}
+#allrecords #icorp-erp-v13 #erp .e2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center}
 #allrecords #icorp-erp-v13 #erp .e2-st{position:relative;height:38em;order:2}
 #allrecords #icorp-erp-v13 #erp .e2-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #allrecords #icorp-erp-v13 #erp .e2-ring{fill:none;stroke:#D2DCD7;stroke-width:1.5;stroke-dasharray:3 7}
@@ -31,18 +31,21 @@
 #allrecords #icorp-erp-v13 #erp .e2-n em{position:absolute;left:-6em;width:12em;top:3.1em;text-align:center;font-style:normal;font-size:.95em;font-weight:500;color:var(--tx2);transition:color .4s}
 #allrecords #icorp-erp-v13 #erp .e2-n.on em{color:var(--tx)}
 #allrecords #icorp-erp-v13 #erp .e2-n.up em{top:auto;bottom:3.1em}
-#allrecords #icorp-erp-v13 #erp .e2-cap{position:relative;padding:3em 0 3em 3.4em;order:1;height:100%;display:flex;flex-direction:column;justify-content:center}
+#allrecords #icorp-erp-v13 #erp .e2-cap{position:relative;padding:3em 0 3em 4.2em;order:1;height:100%;display:flex;flex-direction:column;justify-content:center}
 #allrecords #icorp-erp-v13 #erp .e2-cap p{margin:0;font-size:1.12em;color:#4a4a4a;line-height:1.5;max-width:20em;animation:e2up .55s cubic-bezier(.2,1,.3,1)}
 #allrecords #icorp-erp-v13 #erp .e2-cap p b{display:block;font-size:2em;font-weight:600;color:var(--tx);line-height:1.1;margin-bottom:.45em}
 #allrecords #icorp-erp-v13 #erp .e2-cap p i{display:block;font-style:normal;font-size:.7em;font-weight:600;letter-spacing:.12em;color:var(--gt);margin-bottom:.9em}
 #allrecords #icorp-erp-v13 #erp .e2-dots{display:flex;gap:.45em;margin-top:2.2em;order:2}
 #allrecords #icorp-erp-v13 #erp .e2-dots button{width:.55em;height:.55em;border-radius:1em;background:#CFD8D3;border:0;padding:0;cursor:pointer;transition:width .4s,background .4s;outline:none}
 #allrecords #icorp-erp-v13 #erp .e2-dots button[aria-current=true]{width:1.8em;background:var(--gt)}
-#allrecords #icorp-erp-v13 #erp .e2-l{display:flex;flex-direction:column;max-width:24em}
-#allrecords #icorp-erp-v13 #erp .e2-r{display:grid;grid-template-columns:2.4em 1fr auto;align-items:center;gap:0 .9em;padding:.85em 0;cursor:pointer;position:relative}
-#allrecords #icorp-erp-v13 #erp .e2-r+.e2-r::before{content:"";position:absolute;left:1.2em;top:-.9em;height:1.8em;width:1px;background:#D7DFDB}
-#allrecords #icorp-erp-v13 #erp .e2-r>i{width:2.4em;height:2.4em;border-radius:50%;background:#fff;color:#9AA39F;font-style:normal;font-size:.82em;font-weight:600;display:flex;align-items:center;justify-content:center;box-shadow:0 .3em 1em rgba(20,60,45,.06);transition:background .4s,color .4s;position:relative;z-index:1}
-#allrecords #icorp-erp-v13 #erp .e2-r>b{font-size:1.05em;font-weight:500;color:#8C948F;transition:color .4s,font-size .4s}
+#allrecords #icorp-erp-v13 #erp .e2-l{display:flex;flex-direction:column;max-width:27em}
+#allrecords #icorp-erp-v13 #erp .e2-lh{font-size:1.5em;font-weight:600;line-height:1.2;color:#252525;margin:0 0 .3em}
+#allrecords #icorp-erp-v13 #erp .e2-lh span{color:#0EB18A}
+#allrecords #icorp-erp-v13 #erp .e2-ls{font-size:.98em;color:#6b6b6b;line-height:1.5;margin:0 0 1.6em;max-width:23em}
+#allrecords #icorp-erp-v13 #erp .e2-r{display:grid;grid-template-columns:2.9em 1fr auto;align-items:center;gap:0 1em;padding:.75em 0;cursor:pointer;position:relative}
+#allrecords #icorp-erp-v13 #erp .e2-r+.e2-r::before{content:"";position:absolute;left:1.45em;top:-.9em;height:1.8em;width:1px;background:#D7DFDB}
+#allrecords #icorp-erp-v13 #erp .e2-r>i{width:2.9em;height:2.9em;border-radius:50%;background:#fff;color:#9AA39F;font-style:normal;font-size:.82em;font-weight:600;display:flex;align-items:center;justify-content:center;box-shadow:0 .3em 1em rgba(20,60,45,.06);transition:background .4s,color .4s;position:relative;z-index:1}
+#allrecords #icorp-erp-v13 #erp .e2-r>b{font-size:1.18em;font-weight:500;color:#8C948F;transition:color .4s,font-size .4s}
 #allrecords #icorp-erp-v13 #erp .e2-r>small{font-size:.8em;font-weight:500;color:#0C6F58;white-space:nowrap;opacity:0;background:#fff;border-radius:999px;padding:.38em .8em;box-shadow:0 .3em 1em rgba(20,60,45,.07);transform:translateX(.4em);transition:opacity .4s,transform .4s}
 #allrecords #icorp-erp-v13 #erp .e2-r.done>i{background:#fff;color:transparent}
 #allrecords #icorp-erp-v13 #erp .e2-r.done>i::after{content:"";position:absolute;left:50%;top:50%;width:.8em;height:.42em;margin:-.3em 0 0 -.4em;border:solid #0EB18A!important;border-width:0 0 2px 2px!important;transform:rotate(-45deg)}
@@ -50,8 +53,8 @@
 #allrecords #icorp-erp-v13 #erp .e2-r.done>b{color:#3b3b3b}
 #allrecords #icorp-erp-v13 #erp .e2-r.done>small{opacity:1;transform:none}
 #allrecords #icorp-erp-v13 #erp .e2-r.on>i{background:#0EB18A;color:#fff;box-shadow:0 .5em 1.4em rgba(14,140,105,.3)}
-#allrecords #icorp-erp-v13 #erp .e2-r.on>b{color:#252525;font-size:1.3em;font-weight:600}
-#allrecords #icorp-erp-v13 #erp .e2-r>p{grid-column:2/4;margin:0;max-height:0;overflow:hidden;opacity:0;font-size:.95em;line-height:1.45;color:#555;transition:max-height .5s ease,opacity .4s,margin .4s}
+#allrecords #icorp-erp-v13 #erp .e2-r.on>b{color:#252525;font-size:1.42em;font-weight:600}
+#allrecords #icorp-erp-v13 #erp .e2-r>p{grid-column:2/4;margin:0;max-height:0;overflow:hidden;opacity:0;font-size:1.02em;line-height:1.45;color:#555;transition:max-height .5s ease,opacity .4s,margin .4s}
 #allrecords #icorp-erp-v13 #erp .e2-r.on>p{max-height:5em;opacity:1;margin-top:.45em}
 #allrecords #icorp-erp-v13 #erp .e2-r>u{grid-column:2/4;height:2px;border-radius:2px;background:#DCE3DF;margin-top:0;max-height:0;overflow:hidden;text-decoration:none}
 #allrecords #icorp-erp-v13 #erp .e2-r.on>u{max-height:2px;margin-top:.8em}
@@ -66,6 +69,8 @@
  #allrecords #icorp-erp-v13 #erp .e2-n em{font-size:.95em;top:2.6em}#allrecords #icorp-erp-v13 #erp .e2-n.up em{bottom:2.6em}
  #allrecords #icorp-erp-v13 #erp .e2-cap{order:2;padding:0 1.4em 1.6em}
  #allrecords #icorp-erp-v13 #erp .e2-l{max-width:none}
+ #allrecords #icorp-erp-v13 #erp .e2-lh{font-size:1.35em}
+ #allrecords #icorp-erp-v13 #erp .e2-ls{margin-bottom:1em}
  #allrecords #icorp-erp-v13 #erp .e2-r{padding:.6em 0}
  #allrecords #icorp-erp-v13 #erp .e2-cap p b{font-size:1.6em}
  #allrecords #icorp-erp-v13 #erp .e2-dots{margin-top:1.2em}
@@ -107,7 +112,7 @@ function mount(){
 function run(){
  var $=function(i){return document.getElementById(i)},st=$('e2St'),svg=$('e2Svg'),root=$('e2');
  var nodes=N.map(function(m){var d=document.createElement('div');d.className='e2-n';d.innerHTML='<i>'+ic(m.k)+'</i><em>'+m.n+'</em>';st.appendChild(d);return d});
- $('e2L').innerHTML=N.map(function(m,i){return '<div class="e2-r" data-i="'+i+'" role="button" tabindex="0"><i>'+(i+1)+'</i><b>'+m.n+'</b><small>'+m.v+'</small><p>'+m.c+'</p><u><em></em></u></div>'}).join('');var rows=[].slice.call($('e2L').children);
+ $('e2L').innerHTML='<div class="e2-lh">Один заказ, <span>вся компания</span></div><div class="e2-ls">Каждый отдел работает в своём разделе, а данные сразу видны всем.</div>'+N.map(function(m,i){return '<div class="e2-r" data-i="'+i+'" role="button" tabindex="0"><i>'+(i+1)+'</i><b>'+m.n+'</b><small>'+m.v+'</small><p>'+m.c+'</p><u><em></em></u></div>'}).join('');var rows=[].slice.call($('e2L').querySelectorAll('.e2-r'));
  var cx,cy,R,ang=N.map(function(_,i){return -Math.PI/2+i*Math.PI*2/6}),sp=[],arc,dot,glow,step=-1,t=0,play=!still,vis=false,last=0;
  function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
  function layout(){var r=st.getBoundingClientRect();cx=r.width/2;cy=r.height/2;R=Math.min(r.height*.34,r.width*.34);svg.innerHTML='';
