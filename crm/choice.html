@@ -3,10 +3,12 @@
 #allrecords #choice .comparison-pair{display:none!important}
 #allrecords .ec3{--gt:#0EB18A;--gd:#0C6F58;--gl:#E8F8F2;font-family:'Circle',Arial,sans-serif;color:#252525;line-height:1.4;margin-top:2.2em;background:#fff;border-radius:1.4em;overflow:hidden;padding:1.7em 1.8em 2em}
 #allrecords .ec3 *{box-sizing:border-box}
+#allrecords .ec3 button:focus{outline:none}
 /* критерии: тонкая строка с прогрессом */
 .ec3-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.2em;border-bottom:1px solid #EEF1EF}
-.ec3-tabs button{position:relative;font:inherit;font-size:.92em;font-weight:500;color:#8C9591;background:none;border:0;padding:.2em 0 1em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.55em;transition:color .3s;white-space:nowrap}
-.ec3-tabs button i{display:flex;color:inherit}.ec3-tabs button i svg{width:1.15em;height:1.15em}
+.ec3-tabs button{position:relative;font:inherit;font-size:.92em;font-weight:500;line-height:1.2em;color:#8C9591;background:none;border:0;border-radius:0;box-shadow:none;outline:none;padding:.2em 0 1em;margin:0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.55em;transition:color .3s;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.ec3-tabs button:focus,.ec3-tabs button:focus-visible{outline:none!important;box-shadow:none!important}
+.ec3-tabs button i{display:flex;align-items:center;justify-content:center;width:1.2em;height:1.2em;color:inherit;flex:none}.ec3-tabs button i svg{width:1.2em;height:1.2em;display:block}
 .ec3-tabs button[aria-pressed=true]{color:#252525}.ec3-tabs button[aria-pressed=true] i{color:var(--gt)}
 .ec3-tabs u{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:transparent;overflow:hidden;text-decoration:none}
 .ec3-tabs u b{display:block;height:100%;background:var(--gt);transform-origin:left;transform:scaleX(0)}

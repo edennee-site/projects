@@ -516,13 +516,18 @@ ready(function(){var img=document.querySelector('.icorp-crm-v17 #when .need-visu
 /* блок «Путь заявки»: автопрокрутка этапов по 4 секунды, индикатор, оживление сцены */
 ready(function(){var sec=document.querySelector('.icorp-crm-v17 #flow');if(!sec)return;var tabs=[].slice.call(sec.querySelectorAll('.flow9-tabs button'));var scene=sec.querySelector('.flow9-scene');if(tabs.length<2||!scene)return;
  var st=document.createElement('style');st.textContent='#allrecords #flow .flow9-tabs button{position:relative;overflow:hidden}'+
- '#allrecords #flow .efl-pr{position:absolute;left:28px;right:28px;bottom:10px;height:3px;border-radius:3px;background:rgba(14,177,138,.14);overflow:hidden;opacity:0;transition:opacity .3s;pointer-events:none}'+
- '#allrecords #flow .efl-pr i{display:block;height:100%;width:100%;background:#0EB18A;transform:scaleX(0);transform-origin:left}'+
+ '#allrecords #flow .flow9-tabs button>*:not(.efl-pr){position:relative;z-index:1}'+
+ '#allrecords #flow .efl-pr{position:absolute;inset:0;border-radius:inherit;overflow:hidden;opacity:0;transition:opacity .4s;pointer-events:none;z-index:0}'+
+ '#allrecords #flow .efl-pr i{display:block;height:100%;width:100%;background:linear-gradient(90deg,rgba(14,177,138,.05),rgba(14,177,138,.16));transform:scaleX(0);transform-origin:left;border-right:2px solid rgba(14,177,138,.55)}'+
+ '#allrecords #flow .flow9-art::before,#allrecords #flow .flow9-art::after{display:none!important}'+
+ '#allrecords #flow .efl-glow{position:absolute;left:50%;bottom:4%;width:62%;height:16%;margin-left:-31%;border-radius:50%;background:radial-gradient(closest-side,rgba(14,177,138,.38),rgba(14,177,138,0));filter:blur(6px);animation:eflGl 5s ease-in-out infinite;pointer-events:none;z-index:0}'+
+ '@keyframes eflGl{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(.82);opacity:.55}}'+
+ '#allrecords #flow .flow9-art{position:relative}#allrecords #flow .flow9-art img{position:relative;z-index:1}'+
  '#allrecords #flow button[aria-pressed=true] .efl-pr.on{opacity:1}'+
  '#allrecords #flow .flow9-scene{position:relative}'+
- '#allrecords #flow .flow9-art img:not([hidden]){animation:eflArt .9s cubic-bezier(.2,.8,.2,1) both,eflFloat 5s ease-in-out .9s infinite}'+
- '@keyframes eflArt{from{opacity:0;transform:translateY(30px) scale(.9) rotate(-3deg);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}'+
- '@keyframes eflFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-10px) rotate(1deg)}}'+
+ '#allrecords #flow .flow9-art img:not([hidden]){animation:eflArt 1.1s cubic-bezier(.16,1,.3,1) both,eflFloat 5s ease-in-out 1.1s infinite}'+
+ '@keyframes eflArt{0%{opacity:0;transform:translateY(46px) scale(.84) rotate(-4deg);filter:blur(10px)}60%{opacity:1;filter:none}100%{opacity:1;transform:none;filter:none}}'+
+ '@keyframes eflFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(.8deg)}}'+
  '#allrecords #flow .efl-in{animation:eflIn .6s cubic-bezier(.2,.8,.2,1) both}'+
  '@keyframes eflIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}'+
  '#allrecords #flow .flow9-event .event-dot{position:relative}#allrecords #flow .flow9-event .event-dot::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #0EB18A;animation:eflPing 1.6s ease-out infinite}'+
@@ -531,12 +536,11 @@ ready(function(){var sec=document.querySelector('.icorp-crm-v17 #flow');if(!sec)
  '#allrecords #flow .flow9-status.efl-pop span:first-child{animation:eflPop .5s cubic-bezier(.3,1.8,.5,1)}'+
  '@keyframes eflSpin{to{transform:rotate(360deg)}}@keyframes eflPop{0%{transform:scale(.3)}100%{transform:scale(1)}}'+
  '#allrecords #flow .efl-dot{position:absolute;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#0EB18A;box-shadow:0 0 14px rgba(14,177,138,.8);pointer-events:none;z-index:3;opacity:0}'+
- '#allrecords #flow .efl-ring{position:absolute;border-radius:50%;border:1px solid rgba(14,177,138,.45);pointer-events:none;opacity:0;z-index:0}'+
- '#allrecords #flow .efl-ring.go{animation:eflRing 1.4s ease-out}@keyframes eflRing{from{transform:scale(.55);opacity:.9}to{transform:scale(1.25);opacity:0}}';
+ '#allrecords #flow .efl-ring{display:none}';
  document.head.appendChild(st);
  tabs.forEach(function(b){var p=document.createElement('span');p.className='efl-pr';p.innerHTML='<i></i>';b.appendChild(p)});
  var art=sec.querySelector('.flow9-art'),ev=sec.querySelector('.flow9-event'),stat=sec.querySelector('.flow9-status');
- var ring=document.createElement('span');ring.className='efl-ring';scene.appendChild(ring);
+ var ring=document.createElement('span');ring.className='efl-ring';scene.appendChild(ring);if(art){var gl=document.createElement('span');gl.className='efl-glow';art.insertBefore(gl,art.firstChild)}
  var dots=[0,1,2].map(function(){var d=document.createElement('i');d.className='efl-dot';scene.appendChild(d);return d});
  var D=4000,auto=true,seen=false,t0=performance.now(),cur=-1,timer=0;
  function active(){for(var i=0;i<tabs.length;i++)if(tabs[i].getAttribute('aria-pressed')==='true')return i;return 0}
