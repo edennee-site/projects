@@ -1,0 +1,135 @@
+<!-- iCORP · ERP/WMS · анимированный блок «02 Разработка ERP-систем». HTML-блок T123 в любом месте страницы: скрипт сам встанет вместо карточек старого блока #erp (заголовок и кнопка остаются родные). -->
+<style>
+#allrecords #icorp-erp-v13 #erp .e2{--gt:#0EB18A;--gd:#0C6F58;--gl:#E8F8F2;--tx:#252525;--tx2:#767676;position:relative;margin-top:2.6em;border-radius:1.6em;background:#F3F6F4;overflow:hidden;font-family:'Circle',Arial,sans-serif;color:var(--tx)}
+#allrecords #icorp-erp-v13 #erp .e2 *{box-sizing:border-box}
+#allrecords #icorp-erp-v13 #erp .e2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);align-items:center}
+#allrecords #icorp-erp-v13 #erp .e2-st{position:relative;height:38em;order:2}
+#allrecords #icorp-erp-v13 #erp .e2-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#allrecords #icorp-erp-v13 #erp .e2-ring{fill:none;stroke:#D2DCD7;stroke-width:1.5;stroke-dasharray:3 7}
+#allrecords #icorp-erp-v13 #erp .e2-halo{fill:none;stroke:rgba(14,177,138,.1);stroke-width:1}
+#allrecords #icorp-erp-v13 #erp .e2-sp{fill:none;stroke:#E1E8E4;stroke-width:1.5}
+#allrecords #icorp-erp-v13 #erp .e2-sp.on{stroke:#0EB18A;stroke-width:2;stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:e2draw .7s .5s ease forwards}
+@keyframes e2draw{to{stroke-dashoffset:0}}
+#allrecords #icorp-erp-v13 #erp .e2-arc{fill:none;stroke:#0EB18A;stroke-width:2.5;stroke-linecap:round}
+#allrecords #icorp-erp-v13 #erp .e2-dot{fill:#0EB18A}
+#allrecords #icorp-erp-v13 #erp .e2-glow{fill:rgba(14,177,138,.2)}
+#allrecords #icorp-erp-v13 #erp .e2-core{position:absolute;left:50%;top:50%;width:12.5em;height:12.5em;margin:-6.25em 0 0 -6.25em;border-radius:50%;background:#fff;box-shadow:0 1.6em 3.6em rgba(20,60,45,.10);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:1}
+#allrecords #icorp-erp-v13 #erp .e2-core::before{content:"";position:absolute;inset:-1.1em;border-radius:50%;border:1px solid rgba(14,177,138,.25)!important;animation:e2pulse 3s ease-out infinite}
+@keyframes e2pulse{0%{transform:scale(.92);opacity:1}100%{transform:scale(1.25);opacity:0}}
+#allrecords #icorp-erp-v13 #erp .e2-core small{font-size:.72em;letter-spacing:.14em;text-transform:uppercase;color:var(--gt);font-weight:600}
+#allrecords #icorp-erp-v13 #erp .e2-val{height:1.9em;overflow:hidden;margin-top:.35em;width:100%}
+#allrecords #icorp-erp-v13 #erp .e2-val b{display:block;font-size:1.45em;font-weight:600;line-height:1.25;letter-spacing:-.01em;white-space:nowrap;animation:e2up .5s cubic-bezier(.2,1,.3,1)}
+#allrecords #icorp-erp-v13 #erp .e2-core span{font-size:.84em;color:var(--tx2);margin-top:.15em;animation:e2up .5s .05s cubic-bezier(.2,1,.3,1) both}
+@keyframes e2up{from{transform:translateY(60%);opacity:0}}
+#allrecords #icorp-erp-v13 #erp .e2-n{position:absolute;width:0;height:0;z-index:2}
+#allrecords #icorp-erp-v13 #erp .e2-n i{position:absolute;left:-2.4em;top:-2.4em;width:4.8em;height:4.8em;border-radius:50%;background:#fff;color:var(--gt);display:flex;align-items:center;justify-content:center;box-shadow:0 .6em 1.6em rgba(20,60,45,.08);transition:background .45s,color .45s,transform .5s cubic-bezier(.2,1.3,.4,1),box-shadow .45s}
+#allrecords #icorp-erp-v13 #erp .e2-n i svg{width:1.7em;height:1.7em}
+#allrecords #icorp-erp-v13 #erp .e2-n i::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #0EB18A!important;opacity:0}
+#allrecords #icorp-erp-v13 #erp .e2-n.on i{background:var(--gt);color:#fff;transform:scale(1.12);box-shadow:0 1em 2.4em rgba(14,140,105,.3)}
+#allrecords #icorp-erp-v13 #erp .e2-n.on i::after{animation:e2rip 1.4s ease-out infinite}
+@keyframes e2rip{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.6);opacity:0}}
+#allrecords #icorp-erp-v13 #erp .e2-n em{position:absolute;left:-6em;width:12em;top:3.1em;text-align:center;font-style:normal;font-size:.95em;font-weight:500;color:var(--tx2);transition:color .4s}
+#allrecords #icorp-erp-v13 #erp .e2-n.on em{color:var(--tx)}
+#allrecords #icorp-erp-v13 #erp .e2-n.up em{top:auto;bottom:3.1em}
+#allrecords #icorp-erp-v13 #erp .e2-cap{position:relative;padding:3em 0 3em 3.4em;order:1;height:100%;display:flex;flex-direction:column;justify-content:center}
+#allrecords #icorp-erp-v13 #erp .e2-cap p{margin:0;font-size:1.12em;color:#4a4a4a;line-height:1.5;max-width:20em;animation:e2up .55s cubic-bezier(.2,1,.3,1)}
+#allrecords #icorp-erp-v13 #erp .e2-cap p b{display:block;font-size:2em;font-weight:600;color:var(--tx);line-height:1.1;margin-bottom:.45em}
+#allrecords #icorp-erp-v13 #erp .e2-cap p i{display:block;font-style:normal;font-size:.7em;font-weight:600;letter-spacing:.12em;color:var(--gt);margin-bottom:.9em}
+#allrecords #icorp-erp-v13 #erp .e2-dots{display:flex;gap:.45em;margin-top:2.2em;order:2}
+#allrecords #icorp-erp-v13 #erp .e2-dots button{width:.55em;height:.55em;border-radius:1em;background:#CFD8D3;border:0;padding:0;cursor:pointer;transition:width .4s,background .4s;outline:none}
+#allrecords #icorp-erp-v13 #erp .e2-dots button[aria-current=true]{width:1.8em;background:var(--gt)}
+#allrecords #icorp-erp-v13 #erp .e2-l{display:flex;flex-direction:column;max-width:24em}
+#allrecords #icorp-erp-v13 #erp .e2-r{display:grid;grid-template-columns:2.4em 1fr auto;align-items:center;gap:0 .9em;padding:.85em 0;cursor:pointer;position:relative}
+#allrecords #icorp-erp-v13 #erp .e2-r+.e2-r::before{content:"";position:absolute;left:1.2em;top:-.9em;height:1.8em;width:1px;background:#D7DFDB}
+#allrecords #icorp-erp-v13 #erp .e2-r>i{width:2.4em;height:2.4em;border-radius:50%;background:#fff;color:#9AA39F;font-style:normal;font-size:.82em;font-weight:600;display:flex;align-items:center;justify-content:center;box-shadow:0 .3em 1em rgba(20,60,45,.06);transition:background .4s,color .4s;position:relative;z-index:1}
+#allrecords #icorp-erp-v13 #erp .e2-r>b{font-size:1.05em;font-weight:500;color:#8C948F;transition:color .4s,font-size .4s}
+#allrecords #icorp-erp-v13 #erp .e2-r>small{font-size:.8em;font-weight:500;color:#0C6F58;white-space:nowrap;opacity:0;background:#fff;border-radius:999px;padding:.38em .8em;box-shadow:0 .3em 1em rgba(20,60,45,.07);transform:translateX(.4em);transition:opacity .4s,transform .4s}
+#allrecords #icorp-erp-v13 #erp .e2-r.done>i{background:#fff;color:transparent}
+#allrecords #icorp-erp-v13 #erp .e2-r.done>i::after{content:"";position:absolute;left:50%;top:50%;width:.8em;height:.42em;margin:-.3em 0 0 -.4em;border:solid #0EB18A!important;border-width:0 0 2px 2px!important;transform:rotate(-45deg)}
+#allrecords #icorp-erp-v13 #erp .e2-r>i{font-size:.82em}
+#allrecords #icorp-erp-v13 #erp .e2-r.done>b{color:#3b3b3b}
+#allrecords #icorp-erp-v13 #erp .e2-r.done>small{opacity:1;transform:none}
+#allrecords #icorp-erp-v13 #erp .e2-r.on>i{background:#0EB18A;color:#fff;box-shadow:0 .5em 1.4em rgba(14,140,105,.3)}
+#allrecords #icorp-erp-v13 #erp .e2-r.on>b{color:#252525;font-size:1.3em;font-weight:600}
+#allrecords #icorp-erp-v13 #erp .e2-r>p{grid-column:2/4;margin:0;max-height:0;overflow:hidden;opacity:0;font-size:.95em;line-height:1.45;color:#555;transition:max-height .5s ease,opacity .4s,margin .4s}
+#allrecords #icorp-erp-v13 #erp .e2-r.on>p{max-height:5em;opacity:1;margin-top:.45em}
+#allrecords #icorp-erp-v13 #erp .e2-r>u{grid-column:2/4;height:2px;border-radius:2px;background:#DCE3DF;margin-top:0;max-height:0;overflow:hidden;text-decoration:none}
+#allrecords #icorp-erp-v13 #erp .e2-r.on>u{max-height:2px;margin-top:.8em}
+#allrecords #icorp-erp-v13 #erp .e2-r>u em{display:block;height:100%;width:0;background:#0EB18A}
+@media (max-width:959px){
+ #allrecords #icorp-erp-v13 #erp .e2{border-radius:1.2em;font-size:.82em;grid-template-columns:1fr}
+ #allrecords #icorp-erp-v13 #erp .e2-st{order:1}
+ #allrecords #icorp-erp-v13 #erp .e2-st{height:31em}
+ #allrecords #icorp-erp-v13 #erp .e2-core{width:9.6em;height:9.6em;margin:-4.8em 0 0 -4.8em}
+ #allrecords #icorp-erp-v13 #erp .e2-val b{font-size:1.15em}
+ #allrecords #icorp-erp-v13 #erp .e2-n i{width:4em;height:4em;left:-2em;top:-2em}
+ #allrecords #icorp-erp-v13 #erp .e2-n em{font-size:.95em;top:2.6em}#allrecords #icorp-erp-v13 #erp .e2-n.up em{bottom:2.6em}
+ #allrecords #icorp-erp-v13 #erp .e2-cap{order:2;padding:0 1.4em 1.6em}
+ #allrecords #icorp-erp-v13 #erp .e2-l{max-width:none}
+ #allrecords #icorp-erp-v13 #erp .e2-r{padding:.6em 0}
+ #allrecords #icorp-erp-v13 #erp .e2-cap p b{font-size:1.6em}
+ #allrecords #icorp-erp-v13 #erp .e2-dots{margin-top:1.2em}
+}
+@media (prefers-reduced-motion:reduce){#allrecords #icorp-erp-v13 #erp .e2 *{animation:none!important;transition:none!important}}
+</style>
+
+<template id="e2Tpl">
+<div class="e2" id="e2">
+ <div class="e2-st" id="e2St">
+  <svg class="e2-svg" id="e2Svg" aria-hidden="true"></svg>
+  <div class="e2-core"><small>ERP</small><div class="e2-val" id="e2Val"></div><span id="e2Sub"></span></div>
+ </div>
+ <div class="e2-cap"><div class="e2-l" id="e2L"></div></div>
+</div>
+</template>
+
+<script>
+(function(){
+var IC={sales:'<path d="M3 4h2l2.4 11h11L21 7H6.3"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/>',box:'<path d="M12 3 20 7v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/>',buy:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/>',
+ prod:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',team:'<circle cx="9" cy="8" r="3.3"/><path d="M3 20c1.1-3.2 3.3-4.8 6-4.8s4.9 1.6 6 4.8M16 4.8a3.3 3.3 0 0 1 0 6.4M18 15.5c1.5.7 2.6 2.1 3.1 4.5"/>',fin:'<rect x="3" y="6" width="18" height="12" rx="2.2"/><circle cx="12" cy="12" r="2.6"/>'};
+/* шесть отделов по кругу; в центре одна цифра, внизу одна фраза */
+var N=[
+ {k:'sales',n:'Продажи',v:'Заказ 1048',s:'50 шт · 62 млн сум',c:'Менеджер оформил заказ, и система сразу его видит.'},
+ {k:'box',n:'Склад',v:'−30 шт',s:'товар в резерве',c:'Склад зарезервировал товар. Остатки обновились сами.'},
+ {k:'buy',n:'Закупки',v:'Заявка 57',s:'сырьё 240 кг',c:'Не хватило 20 шт, и заявка поставщику создалась автоматически.'},
+ {k:'prod',n:'Производство',v:'+20 шт',s:'себестоимость посчитана',c:'Цех выпустил недостающие 20 шт и списал сырьё.'},
+ {k:'team',n:'Кадры',v:'2 задачи',s:'сборка и доставка',c:'Сотрудники получили задачи на сборку и доставку.'},
+ {k:'fin',n:'Финансы',v:'+62 млн',s:'маржа 18%',c:'Клиент оплатил, и прибыль уже в отчёте у руководителя.'}];
+var D=3.2,still=matchMedia('(prefers-reduced-motion:reduce)').matches,NS='http://www.w3.org/2000/svg';
+function ic(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+IC[k]+'</svg>'}
+
+function mount(){
+ var w=document.querySelector('#icorp-erp-v13 #erp .wrap');if(!w||document.getElementById('e2'))return false;
+ var head=w.querySelector('.heading'),aud=w.querySelector('.erp4-audience'),tpl=document.getElementById('e2Tpl');if(!head||!tpl)return false;
+ [].slice.call(w.children).forEach(function(c){if(c!==head&&c!==aud&&!c.classList.contains('section-action'))c.style.display='none'});
+ head.parentNode.insertBefore(tpl.content.cloneNode(true),head.nextSibling);if(aud)aud.style.marginTop='1.8em';run();return true}
+
+function run(){
+ var $=function(i){return document.getElementById(i)},st=$('e2St'),svg=$('e2Svg'),root=$('e2');
+ var nodes=N.map(function(m){var d=document.createElement('div');d.className='e2-n';d.innerHTML='<i>'+ic(m.k)+'</i><em>'+m.n+'</em>';st.appendChild(d);return d});
+ $('e2L').innerHTML=N.map(function(m,i){return '<div class="e2-r" data-i="'+i+'" role="button" tabindex="0"><i>'+(i+1)+'</i><b>'+m.n+'</b><small>'+m.v+'</small><p>'+m.c+'</p><u><em></em></u></div>'}).join('');var rows=[].slice.call($('e2L').children);
+ var cx,cy,R,ang=N.map(function(_,i){return -Math.PI/2+i*Math.PI*2/6}),sp=[],arc,dot,glow,step=-1,t=0,play=!still,vis=false,last=0;
+ function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
+ function layout(){var r=st.getBoundingClientRect();cx=r.width/2;cy=r.height/2;R=Math.min(r.height*.34,r.width*.34);svg.innerHTML='';
+  el('circle',{cx:cx,cy:cy,r:R*1.42,'class':'e2-halo'});el('circle',{cx:cx,cy:cy,r:R*.64,'class':'e2-halo'});el('circle',{cx:cx,cy:cy,r:R,'class':'e2-ring'});
+  sp=ang.map(function(a){var x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R,p=el('path',{d:'M'+x+' '+y+' L'+cx+' '+cy,'class':'e2-sp'});p.style.setProperty('--l',R);return p});
+  arc=el('path',{'class':'e2-arc',d:''});glow=el('circle',{r:11,'class':'e2-glow',cx:-99,cy:-99});dot=el('circle',{r:5,'class':'e2-dot',cx:-99,cy:-99});
+  nodes.forEach(function(d,i){var a=ang[i];d.style.left=(cx+Math.cos(a)*R)+'px';d.style.top=(cy+Math.sin(a)*R)+'px';d.classList.toggle('up',Math.sin(a)<-.5)});
+  if(step>=0)sp[step].classList.add('on')}
+ function go(i){step=i;t=0;nodes.forEach(function(d,k){d.classList.toggle('on',k===i)});
+  sp.forEach(function(p){p.classList.remove('on')});if(sp[i]){void sp[i].getBoundingClientRect();sp[i].classList.add('on')}
+  var m=N[i];$('e2Val').innerHTML='<b>'+m.v+'</b>';var s=$('e2Sub');s.textContent=m.s;s.style.animation='none';void s.offsetWidth;s.style.animation='';
+  rows.forEach(function(r,k){r.classList.toggle('on',k===i);r.classList.toggle('done',k<i);r.querySelector('em').style.width='0'})}
+ /* точка бежит по кругу от прошлого отдела к текущему, за ней тянется зелёный след */
+ function frame(){var a0=ang[(step+5)%6],a1=ang[step];if(a1<a0)a1+=Math.PI*2;var k=Math.min(1,t/.9),e=1-Math.pow(1-k,3),a=a0+(a1-a0)*e;
+  var x=cx+Math.cos(a)*R,y=cy+Math.sin(a)*R;dot.setAttribute('cx',x);dot.setAttribute('cy',y);glow.setAttribute('cx',x);glow.setAttribute('cy',y);glow.setAttribute('r',11+Math.sin(t*6)*2);
+  var ta=Math.max(a0,a-.9),sx=cx+Math.cos(ta)*R,sy=cy+Math.sin(ta)*R;arc.setAttribute('d',a-ta<.01?'':'M'+sx+' '+sy+' A'+R+' '+R+' 0 0 1 '+x+' '+y);arc.style.opacity=k<1?.9:Math.max(0,.9-(t-.9)*1.5)}
+ function loop(now){requestAnimationFrame(loop);var d=Math.min(.1,(now-last)/1000);last=now;if(!vis||document.hidden)return;if(play){t+=d;if(t>=D)go((step+1)%6)}frame();rows[step].querySelector('em').style.width=Math.min(100,t/D*100)+'%'}
+ $('e2L').addEventListener('click',function(e){var b=e.target.closest('.e2-r');if(b){go(+b.dataset.i);if(still)t=1}});
+ layout();addEventListener('resize',layout);if(window.ResizeObserver)new ResizeObserver(layout).observe(st);
+ go(0);if(still)t=1;new IntersectionObserver(function(e){vis=e[0].isIntersecting},{rootMargin:'50px'}).observe(root);
+ requestAnimationFrame(function(n){last=n;loop(n)})}
+
+if(!mount()){var tries=0,iv=setInterval(function(){if(mount()||++tries>40)clearInterval(iv)},250)}
+})();
+</script>
