@@ -1,157 +1,157 @@
-<!-- iCORP · CRM · блок «Выбор решения»: вместо двух таблиц сравнение «готовая или своя CRM» с живыми мини-графиками и графиком стоимости владения. Старые карточки скрыты, кнопки работают через них. Один HTML-блок T123. -->
+<!-- iCORP · CRM · блок «Выбор решения»: вместо двух таблиц 3D-сцена «готовая или своя CRM» с переключателем. Старые карточки скрыты, кнопки работают через них. Один HTML-блок T123. -->
 <style>
 #allrecords #choice .comparison-pair{display:none!important}
-#allrecords .ecv{--gt:#0EB18A;--gd:#0C6F58;--gl:#E8F8F2;--gr:#A9B1AE;font-family:'Circle',Arial,sans-serif;color:#252525;margin-top:2.2em;line-height:1.4}
-#allrecords .ecv *{box-sizing:border-box}
-.ecv-card{background:#fff;border-radius:1.4em;overflow:hidden}
-.ecv-hd,.ecv-row{display:grid;grid-template-columns:1fr 11.5em 1fr}
-.ecv-hd{align-items:end}
-.ecv-hd>div{padding:1.7em 1.8em 1.3em}
-.ecv-hd small{display:block;font-size:.78em;letter-spacing:.08em;text-transform:uppercase;color:var(--gt)}
-.ecv-hd b{display:block;font-size:1.55em;font-weight:500;margin-top:.25em;letter-spacing:-.01em}
-.ecv-hd p{margin:.35em 0 0;color:#6B7471;font-size:.92em}
-.ecv-hd .r{background:var(--gt);color:#fff}.ecv-hd .r small{color:rgba(255,255,255,.8)}.ecv-hd .r p{color:rgba(255,255,255,.85)}
-.ecv-vs{display:flex;align-items:center;justify-content:center;padding-bottom:1.6em}
-.ecv-vs span{width:3.2em;height:3.2em;border-radius:50%;background:#F2F3F2;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.85em;color:#56605D;position:relative}
-.ecv-vs span::after{content:"";position:absolute;inset:-.35em;border-radius:50%;border:1px solid rgba(14,177,138,.35);animation:ecvP 2.4s ease-out infinite}
-@keyframes ecvP{from{transform:scale(.85);opacity:1}to{transform:scale(1.35);opacity:0}}
-.ecv-row{border-top:1px solid #EEF1EF}
-.ecv-row>div{display:flex;align-items:center;gap:1em;padding:1em 1.8em;min-height:4.6em}
-.ecv-row>.l{justify-content:space-between}
-.ecv-row>.r{background:#F3FBF8;justify-content:space-between}
-.ecv-row>.c{justify-content:center;text-align:center;color:#6B7471;font-size:.9em;padding:1em .6em}
-.ecv-row b{font-weight:500;font-size:.98em}
-.ecv-row .r b{color:var(--gd)}
-.ecv-row .l b{color:#56605D}
-.ecv-v{flex:none;width:6.2em;height:2.4em;position:relative}
-/* появление строк */
-.ecv-row{opacity:0;transform:translateY(.8em);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
-.ecv.on .ecv-row{opacity:1;transform:none}
-/* 1. запуск: полоска срока */
-.ecv-bar{position:absolute;left:0;right:0;top:50%;height:.5em;margin-top:-.25em;border-radius:.3em;background:#EEF1EF;overflow:hidden}
-.ecv-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:.3em;background:var(--gr);width:0;transition:width 1.4s cubic-bezier(.3,.8,.3,1)}
-.r .ecv-bar i{background:var(--gt)}
-.ecv-flag{position:absolute;top:-.1em;width:.9em;height:1.1em;opacity:0;transition:opacity .3s,left 1.4s cubic-bezier(.3,.8,.3,1);left:0}
-.ecv-flag::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:#56605D}.ecv-flag::after{content:"";position:absolute;left:2px;top:0;width:.65em;height:.45em;background:var(--gt);clip-path:polygon(0 0,100% 50%,0 100%)}
-/* 2. стоимость старта: стопки монет */
-.ecv-coins{position:absolute;inset:0;display:flex;align-items:flex-end;gap:.35em;justify-content:flex-end}
-.ecv-coins span{display:flex;flex-direction:column-reverse;gap:.12em}
-.ecv-coins i{display:block;width:1.3em;height:.38em;border-radius:.2em;background:var(--gr);opacity:0;transform:translateY(-.8em);transition:opacity .3s,transform .45s cubic-bezier(.3,1.6,.5,1)}
-.r .ecv-coins i{background:var(--gt)}
-.ecv.on .ecv-coins i{opacity:1;transform:none}
-/* 3. стоимость владения: линия во времени */
-.ecv-sp{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.ecv-sp path{fill:none;stroke:var(--gr);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:120;stroke-dashoffset:120;transition:stroke-dashoffset 1.6s ease}
-.r .ecv-sp path{stroke:var(--gt)}
-.ecv.on .ecv-sp path{stroke-dashoffset:0}
-/* 4. гибкость: модули */
-.ecv-mod{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);gap:.22em}
-.ecv-mod i{border-radius:.25em;background:#EEF1EF;transform:scale(.4);opacity:0;transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .3s,background .4s}
-.ecv.on .ecv-mod i{transform:none;opacity:1}
-.l .ecv-mod i.f{background:var(--gr)}.l .ecv-mod i.x{background:repeating-linear-gradient(45deg,#EEF1EF 0 3px,#E0E4E2 3px 5px)}
-.r .ecv-mod i.f{background:var(--gt)}.r .ecv-mod i.g{background:#7FD7BA}.r .ecv-mod i.d{background:var(--gd)}
-/* 5. где данные */
-.ecv-ic{position:absolute;right:0;top:50%;margin-top:-1.2em;width:2.4em;height:2.4em;border-radius:.8em;display:flex;align-items:center;justify-content:center;background:#F2F3F2;color:#7B8481}
-.r .ecv-ic{background:#fff;color:var(--gt)}
-.ecv-ic svg{width:1.3em;height:1.3em}
-.ecv-ic em{position:absolute;right:.35em;top:.35em;width:.4em;height:.4em;border-radius:50%;background:#2EBB92;animation:ecvB 1.4s steps(1) infinite}
-@keyframes ecvB{50%{opacity:.2}}
-.ecv-arw{position:absolute;right:2.7em;top:50%;width:3.2em;height:2px;margin-top:-1px;background:repeating-linear-gradient(90deg,var(--gr) 0 4px,transparent 4px 8px);background-size:16px 2px;animation:ecvM .8s linear infinite}
-@keyframes ecvM{to{background-position:16px 0}}
-/* график стоимости владения */
-.ecv-ch{margin-top:.9em;background:#fff;border-radius:1.4em;padding:1.6em 1.8em 1.2em;display:grid;grid-template-columns:15em 1fr;gap:1.6em;align-items:center}
-.ecv-ch h4{margin:0;font-size:1.2em;font-weight:500;line-height:1.25}
-.ecv-ch p{margin:.6em 0 0;color:#6B7471;font-size:.9em}
-.ecv-lg{display:flex;flex-direction:column;gap:.45em;margin-top:1em;font-size:.88em}
-.ecv-lg span{display:flex;align-items:center;gap:.6em}.ecv-lg i{width:1.4em;height:3px;border-radius:2px;background:var(--gr)}.ecv-lg span+span i{background:var(--gt)}
-.ecv-g{position:relative}
-.ecv-g svg{width:100%;height:auto;display:block;overflow:visible}
-.ecv-g .ax{stroke:#E3E7E5;stroke-width:1}
-.ecv-g .lb{fill:#9AA29F;font-size:12px;font-family:inherit}
-.ecv-g .a{fill:none;stroke:var(--gr);stroke-width:3;stroke-linejoin:round}
-.ecv-g .b{fill:none;stroke:var(--gt);stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
-.ecv-g .ar{fill:url(#ecvGr);opacity:0;transition:opacity .8s}
-.ecv-g .x{opacity:0;transition:opacity .5s}
-.ecv-g .pl{fill:#fff;stroke:var(--gt);stroke-width:3}
-.ecv-g .tip{opacity:0;transition:opacity .5s,transform .5s;transform:translateY(6px)}
-.ecv-g.show .tip,.ecv-g.show .x,.ecv-g.show .ar{opacity:1;transform:none}
-.ecv-g .ring{fill:none;stroke:var(--gt);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:ecvR 1.8s ease-out infinite}
-@keyframes ecvR{from{transform:scale(.6);opacity:1}to{transform:scale(2.4);opacity:0}}
-/* кнопки */
-.ecv-ac{display:grid;grid-template-columns:1fr 11.5em 1fr;border-top:1px solid #EEF1EF}
-.ecv-ac>div{padding:1.2em 1.8em 1.5em;display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap}
-.ecv-ac .r{background:#F3FBF8}
-.ecv-ac b{font-weight:500}
-.ecv-ac a.ln{color:var(--gd);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:.1em}
-.ecv-ac a.bt{display:inline-flex;align-items:center;height:3.1em;padding:0 1.8em;border-radius:999px;background:var(--gt);color:#fff!important;text-decoration:none;font-weight:600;font-size:.82em;letter-spacing:.06em;text-transform:uppercase;transition:background .3s}
-.ecv-ac a.bt:hover{background:var(--gd)}
+#allrecords .ec3{--gt:#0EB18A;--gm:#4FA88B;--gd:#0C6F58;--gl:#E8F8F2;font-family:'Circle',Arial,sans-serif;color:#252525;line-height:1.45;margin-top:2.2em;position:relative;background:#fff;border-radius:1.4em;overflow:hidden;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);min-height:36em}
+#allrecords .ec3 *{box-sizing:border-box}
+.ec3-l{position:relative;z-index:2;padding:2em 2.2em 2em;display:flex;flex-direction:column}
+.ec3-sw{display:flex;background:#F2F3F2;border-radius:999px;padding:.3em;position:relative;align-self:flex-start}
+.ec3-sw button{position:relative;z-index:1;font:inherit;font-size:.9em;font-weight:500;border:0;background:none;padding:.7em 1.3em;border-radius:999px;cursor:pointer;color:#6B7471;transition:color .4s;white-space:nowrap}
+.ec3-sw button[aria-pressed=true]{color:#fff}
+.ec3-sw i{position:absolute;top:.3em;bottom:.3em;left:.3em;border-radius:999px;background:#9AA29F;transition:transform .55s cubic-bezier(.65,0,.35,1),width .55s cubic-bezier(.65,0,.35,1),background .5s}
+.ec3.cu .ec3-sw i{background:var(--gt)}
+.ec3-sw u{position:absolute;left:1.2em;right:1.2em;bottom:-.55em;height:2px;border-radius:2px;background:#EEF1EF;overflow:hidden;text-decoration:none}.ec3-sw u b{display:block;height:100%;background:var(--gt);transform-origin:left;transform:scaleX(0)}
+.ec3-h{margin-top:1.6em;min-height:4.6em}
+.ec3-h small{display:block;font-size:.78em;letter-spacing:.08em;text-transform:uppercase;color:var(--gt)}
+.ec3-h b{display:block;font-size:1.7em;font-weight:500;letter-spacing:-.01em;margin-top:.15em}
+.ec3-h p{margin:.3em 0 0;color:#6B7471;font-size:.95em}
+.ec3-rows{margin-top:1.2em;display:flex;flex-direction:column;gap:.45em}
+.ec3-r{display:flex;justify-content:space-between;align-items:center;gap:1em;padding:.72em .95em;border-radius:.75em;background:#F4F5F4;transition:background .5s}
+.ec3-r span{color:#6B7471;font-size:.92em;white-space:nowrap}
+.ec3-r b{font-weight:500;font-size:.95em;text-align:right;transition:opacity .25s,transform .35s}
+.ec3-r b.sw{opacity:0;transform:translateY(.35em)}
+.ec3.cu .ec3-r{background:#EAF7F2}.ec3.cu .ec3-r b{color:var(--gd)}
+.ec3-ac{margin-top:auto;padding-top:1.4em;display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap}
+.ec3-ac b{font-weight:500}
+.ec3-ac a{display:inline-flex;align-items:center;height:3.1em;padding:0 1.7em;border-radius:999px;text-decoration:none;font-weight:600;font-size:.8em;letter-spacing:.06em;text-transform:uppercase;transition:background .3s,color .3s;white-space:nowrap}
+.ec3-ac a.ln{background:#F2F3F2;color:#252525!important}
+.ec3-ac a.bt{background:var(--gt);color:#fff!important}
+.ec3-ac a.bt:hover{background:var(--gd)}
+.ec3-st{position:relative;min-height:30em}
+.ec3-st::before{content:"";position:absolute;z-index:1;top:0;bottom:0;left:0;width:18%;background:linear-gradient(90deg,#fff,rgba(255,255,255,0));pointer-events:none}
+.ec3-cv{position:absolute;inset:0;opacity:0;transition:opacity .7s}.ec3.ready .ec3-cv{opacity:1}
+.ec3-cv canvas{width:100%;height:100%;display:block}
+.ec3-tags{position:absolute;inset:0;pointer-events:none;z-index:2}
+.ec3-tag{position:absolute;left:0;top:0;display:flex;align-items:center;gap:.5em;white-space:nowrap;background:#fff;border-radius:.7em;padding:.42em .8em .42em .42em;font-size:.74em;font-weight:500;box-shadow:0 .5em 1.6em rgba(20,50,40,.09);transform:translate(-50%,-120%);transition:opacity .4s}
+.ec3-tag i{width:1.7em;height:1.7em;border-radius:.5em;background:#F2F3F2;color:#7B8481;display:flex;align-items:center;justify-content:center;flex:none}
+.ec3-tag i svg{width:1.05em;height:1.05em}
+.ec3.cu .ec3-tag i{background:var(--gt);color:#fff}
+.ec3-tag.h{opacity:0}
 @media (max-width:959px){
- .ecv-hd,.ecv-row,.ecv-ac{grid-template-columns:1fr 1fr}
- .ecv-hd .ecv-vs,.ecv-ac>div:nth-child(2){display:none}
- .ecv-hd>div{padding:1.2em 1em 1em}.ecv-hd b{font-size:1.2em}
- .ecv-row>.c{grid-column:1/-1;order:-1;padding:.8em 1em 0;justify-content:flex-start;font-size:.82em}
- .ecv-row>div{padding:.6em 1em .9em;flex-direction:column;align-items:flex-start;gap:.5em;min-height:0}
- .ecv-row>.l{background:#fff}
- .ecv-v{width:100%;height:1.8em}
- .ecv-ch{grid-template-columns:1fr;padding:1.2em}
- .ecv-ac>div{padding:1em}
+ #allrecords .ec3{grid-template-columns:1fr;min-height:0}
+ .ec3-l{padding:1.3em 1.1em 1.4em;order:2}
+ .ec3-st{order:1;min-height:0;height:clamp(300px,86vw,440px)}
+ .ec3-st::before{display:none}
+ .ec3-sw{align-self:stretch}.ec3-sw button{flex:1;padding:.7em .4em}
+ .ec3-tag{font-size:.64em}
+ .ec3-r{flex-direction:column;align-items:flex-start;gap:.15em}.ec3-r b{text-align:left}
 }
-@media (prefers-reduced-motion:reduce){.ecv *{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){.ec3 *{transition:none!important}}
 </style>
 
-<div class="ecv" id="ecv">
- <div class="ecv-card">
-  <div class="ecv-hd"><div class="l"><small>Готовая CRM</small><b>Быстрый запуск</b><p>Когда стандартной логики достаточно</p></div><div class="ecv-vs"><span>или</span></div><div class="r"><small>Индивидуальная CRM</small><b>Система под вас</b><p>Когда процессы требуют своей архитектуры</p></div></div>
-  <div class="ecv-row" data-k="0"><div class="l"><b>Быстрее</b><span class="ecv-v"><span class="ecv-bar"><i data-w="34"></i></span><span class="ecv-flag"></span></span></div><div class="c">Запуск</div><div class="r"><b>Дольше, но точно под вас</b><span class="ecv-v"><span class="ecv-bar"><i data-w="88"></i></span><span class="ecv-flag"></span></span></div></div>
-  <div class="ecv-row" data-k="1"><div class="l"><b>Ниже</b><span class="ecv-v"><span class="ecv-coins" data-n="2,1"></span></span></div><div class="c">Стоимость старта</div><div class="r"><b>Выше</b><span class="ecv-v"><span class="ecv-coins" data-n="3,4,2"></span></span></div></div>
-  <div class="ecv-row" data-k="2"><div class="l"><b>Растёт с числом пользователей</b><span class="ecv-v"><svg class="ecv-sp" viewBox="0 0 62 24" preserveAspectRatio="none"><path d="M2 21H14V17H26V12.5H38V8H50V3.5H60"/></svg></span></div><div class="c">Стоимость владения</div><div class="r"><b>Не зависит от числа пользователей</b><span class="ecv-v"><svg class="ecv-sp" viewBox="0 0 62 24" preserveAspectRatio="none"><path d="M2 21C8 21 9 9 14 9H60"/></svg></span></div></div>
-  <div class="ecv-row" data-k="3"><div class="l"><b>В рамках платформы</b><span class="ecv-v"><span class="ecv-mod" data-t="ffffffxx"></span></span></div><div class="c">Гибкость</div><div class="r"><b>Любая логика</b><span class="ecv-v"><span class="ecv-mod" data-t="fgdfgfdg"></span></span></div></div>
-  <div class="ecv-row" data-k="4"><div class="l"><b>В облаке вендора</b><span class="ecv-v"><span class="ecv-arw"></span><span class="ecv-ic" data-i="cloud"></span></span></div><div class="c">Где хранятся данные</div><div class="r"><b>На вашем сервере</b><span class="ecv-v"><span class="ecv-ic" data-i="srv"><em></em></span></span></div></div>
-  <div class="ecv-ac"><div class="l"><b>Стандартный процесс?</b><a class="ln" id="ecvLn" href="https://icorp.uz/vse-uslugi">Внедрение готовых решений ↗</a></div><div></div><div class="r"><b>Нужна своя логика?</b><a class="bt" id="ecvBt" href="#form">Обсудить разработку</a></div></div>
+<div class="ec3" id="ec3">
+ <div class="ec3-l">
+  <div class="ec3-sw" id="ec3Sw"><i id="ec3Pi"></i><button data-m="0" aria-pressed="true">Готовая CRM</button><button data-m="1" aria-pressed="false">Своя CRM</button><u><b id="ec3Pr"></b></u></div>
+  <div class="ec3-h"><small id="ec3K"></small><b id="ec3T"></b><p id="ec3P"></p></div>
+  <div class="ec3-rows" id="ec3Rows"></div>
+  <div class="ec3-ac"><b id="ec3Q"></b><a id="ec3A" href="#form"></a></div>
  </div>
- <div class="ecv-ch">
-  <div><h4>Как меняется стоимость владения со временем</h4><p>Готовая платформа дешевле на старте, но лицензии оплачиваются каждый год и за каждого нового сотрудника. Своя CRM стоит дороже на старте, а дальше расходы почти не растут.</p>
-   <div class="ecv-lg"><span><i></i>Готовая CRM: лицензии</span><span><i></i>Своя CRM: разработка и поддержка</span></div></div>
-  <div class="ecv-g" id="ecvG"><svg viewBox="0 0 640 250">
-   <defs><linearGradient id="ecvGr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0EB18A" stop-opacity=".14"/><stop offset="1" stop-color="#0EB18A" stop-opacity="0"/></linearGradient></defs>
-   <line class="ax" x1="20" y1="210" x2="630" y2="210"/><line class="ax" x1="20" y1="20" x2="20" y2="210"/>
-   <text class="lb" x="20" y="232">Запуск</text><text class="lb" x="185" y="232">1 год</text><text class="lb" x="345" y="232">2 года</text><text class="lb" x="505" y="232">3 года</text><text class="lb" x="630" y="200" text-anchor="end">команда растёт</text>
-   <text class="lb" x="28" y="28">Расходы</text>
-   <path class="ar" d="M20 210V128C60 128 70 104 110 104H630V210Z"/>
-   <path class="a" id="ecvA" d="M20 182H185V156H345V120H505V78H630V50"/>
-   <path class="b" id="ecvB" d="M20 210V128C60 128 70 104 110 104H630"/>
-   <g class="x"><line x1="320" y1="104" x2="320" y2="210" stroke="#0EB18A" stroke-dasharray="4 4"/><circle class="ring" cx="320" cy="104" r="7"/><circle class="pl" cx="320" cy="104" r="6"/></g>
-   <g class="tip"><rect x="232" y="40" width="176" height="44" rx="10" fill="#0C6F58"/><text x="320" y="58" text-anchor="middle" fill="#fff" font-size="12.5" font-family="inherit">Своя CRM становится</text><text x="320" y="75" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="600" font-family="inherit">выгоднее готовой</text></g>
-   <circle id="ecvDa" r="5" fill="#A9B1AE" cx="20" cy="182"/><circle id="ecvDb" r="5.5" fill="#0EB18A" cx="20" cy="210"/>
-  </svg></div>
- </div>
+ <div class="ec3-st" id="ec3St"><div class="ec3-cv" id="ec3Cv"><canvas id="ec3Gl"></canvas></div><div class="ec3-tags" id="ec3Tags"></div></div>
 </div>
 
 <script>
 (function(){
-var IC={cloud:'<path d="M7 18h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.5 4.5 0 0 0 7 18z"/>',srv:'<rect x="4" y="3.5" width="16" height="7" rx="2"/><rect x="4" y="13.5" width="16" height="7" rx="2"/><path d="M8 7h.01M8 17h.01"/>'};
-function mount(){var ch=document.querySelector('.icorp-crm-v17 #choice'),pair=ch&&ch.querySelector('.comparison-pair'),tpl=document.getElementById('ecv');if(!pair||!tpl)return false;
- pair.parentNode.insertBefore(tpl,pair.nextSibling);
- /* кнопка открывает ту же форму, что и старая */
- var old=ch.querySelector('.comparison-card.custom [data-lead]');document.getElementById('ecvBt').addEventListener('click',function(e){if(old){e.preventDefault();old.click()}});
- var ol=ch.querySelector('.comparison-card:not(.custom) .compare-action a');if(ol)document.getElementById('ecvLn').href=ol.href;
- [].forEach.call(tpl.querySelectorAll('.ecv-coins'),function(c){c.innerHTML=c.dataset.n.split(',').map(function(n){return '<span>'+new Array(+n+1).join('<i></i>')+'</span>'}).join('')});
- [].forEach.call(tpl.querySelectorAll('.ecv-mod'),function(m){m.innerHTML=m.dataset.t.split('').map(function(c){return '<i class="'+c+'"></i>'}).join('')});
- [].forEach.call(tpl.querySelectorAll('.ecv-ic'),function(e){e.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+IC[e.dataset.i]+'</svg>')});
- /* задержки, чтобы всё появлялось по очереди */
- [].forEach.call(tpl.querySelectorAll('.ecv-row'),function(r,i){r.style.transitionDelay=(i*.12)+'s';var d=.3+i*.12;[].forEach.call(r.querySelectorAll('.ecv-coins i,.ecv-mod i'),function(e,k){e.style.transitionDelay=(d+k*.07)+'s'});[].forEach.call(r.querySelectorAll('.ecv-sp path'),function(e){e.style.transitionDelay=d+'s'})});
- var A=document.getElementById('ecvA'),B=document.getElementById('ecvB'),la=A.getTotalLength(),lb=B.getTotalLength(),da=document.getElementById('ecvDa'),db=document.getElementById('ecvDb'),g=document.getElementById('ecvG');
- A.style.strokeDasharray=la;A.style.strokeDashoffset=la;B.style.strokeDasharray=lb;B.style.strokeDashoffset=lb;
- var played=false,gp=false;
- function bars(on){[].forEach.call(tpl.querySelectorAll('.ecv-bar i'),function(b,i){b.style.transitionDelay=(.3+Math.floor(i/2)*.1)+'s';b.style.width=on?b.dataset.w+'%':'0'});
-  [].forEach.call(tpl.querySelectorAll('.ecv-flag'),function(f){var w=f.parentNode.querySelector('.ecv-bar i').dataset.w;f.style.transitionDelay='.3s';f.style.left=on?'calc('+w+'% - 2px)':'0';f.style.opacity=on?1:0})}
- /* график рисуется по ходу времени, точки бегут по линиям, на пересечении подсказка */
- function graph(){if(gp)return;gp=true;var t0=performance.now(),D=2600;(function f(now){var k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,2);A.style.strokeDashoffset=la*(1-e);B.style.strokeDashoffset=lb*(1-e);
-  var pa=A.getPointAtLength(la*e),pb=B.getPointAtLength(lb*e);da.setAttribute('cx',pa.x);da.setAttribute('cy',pa.y);db.setAttribute('cx',pb.x);db.setAttribute('cy',pb.y);
-  if(pb.x>=320)g.classList.add('show');if(k<1)requestAnimationFrame(f)})(t0)}
- new IntersectionObserver(function(en){en.forEach(function(e){if(!e.isIntersecting)return;if(e.target===tpl.firstElementChild&&!played){played=true;tpl.classList.add('on');bars(true)}if(e.target===g)graph()})},{threshold:.3}).observe(tpl.firstElementChild);
- new IntersectionObserver(function(en){if(en[0].isIntersecting)graph()},{threshold:.5}).observe(g);
- return true}
+var $=function(i){return document.getElementById(i)};
+var M=[{k:'Готовая CRM',t:'Быстрый запуск',p:'Когда стандартной логики достаточно',q:'Стандартный процесс?',a:'Внедрение готовых решений',v:['Быстрее','Ниже','Растёт с числом пользователей','В рамках платформы','В облаке вендора'],
+  tags:[['lock','Типовые модули, часть закрыта'],['cloud','Данные в облаке вендора'],['coin','Лицензия за каждого сотрудника']]},
+ {k:'Индивидуальная CRM',t:'Система под вас',p:'Когда процессы требуют своей архитектуры',q:'Нужна своя логика?',a:'Обсудить разработку',v:['Дольше, но точно под вас','Выше','Не зависит от числа пользователей','Любая логика','На вашем сервере'],
+  tags:[['grid','Модули под ваши процессы'],['srv','Данные на вашем сервере'],['coin','Цена не растёт с командой']]}];
+var L=['Запуск','Стоимость старта','Стоимость владения','Гибкость','Где хранятся данные'];
+var IC={lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',cloud:'<path d="M7 18h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.5 4.5 0 0 0 7 18z"/>',coin:'<ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/>',grid:'<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',srv:'<rect x="4" y="3.5" width="16" height="7" rx="2"/><rect x="4" y="13.5" width="16" height="7" rx="2"/><path d="M8 7h.01M8 17h.01"/>'};
+var ic=function(n){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+IC[n]+'</svg>'};
+var cl=function(x,a,b){a=a||0;b=b==null?1:b;return Math.min(b,Math.max(a,x))},ez=function(x){x=cl(x);return x*x*(3-2*x)},mix=function(a,b,k){return a+(b-a)*k};
+var still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var mode=0,t=0,D=6.5,auto=!still,seen=false,world=null,root=$('ec3');
+$('ec3Rows').innerHTML=L.map(function(l){return '<div class="ec3-r"><span>'+l+'</span><b></b></div>'}).join('');
+var vb=[].slice.call($('ec3Rows').querySelectorAll('b')),btns=[].slice.call($('ec3Sw').querySelectorAll('button'));
+var oldBt=null,oldLn=null;
+function text(m,first){var d=M[m];root.classList.toggle('cu',m===1);btns.forEach(function(b,i){b.setAttribute('aria-pressed',i===m)});
+ var b=btns[m];$('ec3Pi').style.width=b.offsetWidth+'px';$('ec3Pi').style.transform='translateX('+(b.offsetLeft-btns[0].offsetLeft)+'px)';
+ $('ec3K').textContent=d.k;$('ec3T').textContent=d.t;$('ec3P').textContent=d.p;$('ec3Q').textContent=d.q;var a=$('ec3A');a.textContent=d.a;a.className=m?'bt':'ln';a.href=m?'#form':(oldLn?oldLn.href:'https://icorp.uz/vse-uslugi');
+ vb.forEach(function(e,i){if(first){e.textContent=d.v[i];return}e.classList.add('sw');setTimeout(function(){e.textContent=d.v[i];e.classList.remove('sw')},180+i*60)})}
+function setMode(m){if(m===mode)return;mode=m;t=0;text(m)}
+btns.forEach(function(b){b.addEventListener('click',function(e){if(e.isTrusted)auto=false;setMode(+b.dataset.m)})});
+$('ec3A').addEventListener('click',function(e){if(mode===1&&oldBt){e.preventDefault();oldBt.click()}});
+
+function build(){
+ var H=THREE,mob=innerWidth<960,R=new H.WebGLRenderer({canvas:$('ec3Gl'),antialias:!mob,alpha:true,powerPreference:'low-power'});R.setClearColor(0,0);R.outputEncoding=H.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=H.PCFShadowMap;R.shadowMap.autoUpdate=false;var fc=0;
+ var S=new H.Scene(),C=function(h){return new H.Color(h).convertSRGBToLinear()},mat=function(h,o){var m=new H.MeshLambertMaterial({color:C(h)});if(o!=null){m.transparent=true;m.opacity=o}return m};
+ var U=new H.BoxGeometry(1,1,1),CY=new H.CylinderGeometry(1,1,1,24),SP=new H.SphereGeometry(1,16,12);
+ var hemi=new H.HemisphereLight(0xffffff,0xd6ded9,.95),sun=new H.DirectionalLight(0xffffff,.62);sun.position.set(-16,34,22);S.add(hemi,sun,sun.target);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);var sc=sun.shadow.camera;sc.left=-20;sc.right=20;sc.top=20;sc.bottom=-20;sc.near=1;sc.far=90;sun.shadow.bias=-.0006;sun.shadow.normalBias=.03;
+ var Mt={wh:mat('#FBFBF9'),gr:mat('#0EB18A'),mint:mat('#BFEBDC'),dg:mat('#0C6F58'),grey:mat('#DCE1DE'),grey2:mat('#C8CFCB'),dark:mat('#2B3230'),glass:mat('#CFE9E0',.35),led:new H.MeshBasicMaterial({color:C('#0ED0A2')}),skin:mat('#C99475'),pants:mat('#3A4A47'),shirt:mat('#E3E7E5'),cloud:mat('#E4F4EE',.96),coin:mat('#0EB18A'),coinG:mat('#B5BDB9')};
+ var box=function(p,m,w,h,d,x,y,z){var b=new H.Mesh(U,m);b.scale.set(w,h,d);b.position.set(x||0,(y||0)+h/2,z||0);b.castShadow=true;b.receiveShadow=true;p.add(b);return b};
+ var sh=new H.Mesh(new H.PlaneGeometry(120,120),new H.ShadowMaterial({opacity:.1}));sh.rotation.x=-Math.PI/2;sh.receiveShadow=true;S.add(sh);
+ /* платформа в стиле стеклянных подставок сайта */
+ box(S,Mt.mint,17.4,.25,11.4,0,0,-.2);box(S,mat('#F1F3F2'),17,.55,11,0,.2,-.2);
+ /* блоки-модули: два набора позиций, готовый и свой */
+ var A=[],B=[],cols=[],blocks=[];
+ for(var r=0;r<3;r++)for(var c=0;c<4;c++)A.push([-4.2+c*2.3,.75,-3.4+r*2.3,2,1.3,2,(r*4+c)%5===3?'g':'w']);
+ /* свой вариант: разной высоты, зелёные и белые, собраны вокруг процессов */
+ B=[[-4.6,.75,-3.2,2.6,1.3,2.6,'gr'],[-4.6,2.05,-3.2,2.6,2.4,2.6,'wh'],[-1.6,.75,-3.6,2,3.6,2,'dg'],[1,.75,-3.4,2.6,1.8,2.2,'mint'],[1,2.55,-3.4,2.6,.9,2.2,'gr'],[3.9,.75,-3.2,2,2.6,2,'wh'],
+    [-4.4,.75,-.2,2.2,1,2.2,'mint'],[-1.7,.75,-.6,2.6,1.6,2.6,'wh'],[1.4,.75,-.4,3,1.1,2.4,'gr'],[4.2,.75,-.3,1.6,1.4,1.6,'mint'],[-3,.75,2.4,3.4,.8,1.8,'wh'],[0.8,.75,2.1,2.2,.9,1.6,'mint']];
+ for(var i=0;i<12;i++){var m=new H.Mesh(U,Mt.grey.clone());m.castShadow=m.receiveShadow=true;S.add(m);blocks.push(m)}
+ var CA={w:C('#D9DFDC'),g:C('#D9DFDC')},CB={gr:C('#0EB18A'),wh:C('#FBFBF9'),dg:C('#0C6F58'),mint:C('#BFEBDC')};
+ /* «закрытые» модули готовой платформы: штриховка-замок */
+ var lockM=new H.MeshBasicMaterial({map:(function(){var cv=document.createElement('canvas');cv.width=cv.height=64;var g=cv.getContext('2d');g.fillStyle='#D9DFDC';g.fillRect(0,0,64,64);g.strokeStyle='#B5BDB9';g.lineWidth=5;for(var k=-64;k<128;k+=12){g.beginPath();g.moveTo(k,0);g.lineTo(k+64,64);g.stroke()}var tx=new H.CanvasTexture(cv);tx.encoding=H.sRGBEncoding;return tx})(),transparent:true,opacity:0});
+ var locks=[];A.forEach(function(a,i){if(a[6]!=='g')return;var p=new H.Mesh(new H.PlaneGeometry(1.7,1.7),lockM);p.rotation.x=-Math.PI/2;S.add(p);locks.push([p,i])});
+ /* облако вендора */
+ var cloud=new H.Group();[[0,0,0,1.6],[1.5,-.2,.3,1.2],[-1.5,-.3,.2,1.1],[.6,.6,-.4,1.2],[-.7,.5,.3,1]].forEach(function(q){var s=new H.Mesh(SP,Mt.cloud);s.scale.setScalar(q[3]);s.position.set(q[0],q[1],q[2]);s.castShadow=true;cloud.add(s)});cloud.position.set(1.2,9.6,-1);S.add(cloud);
+ /* свой сервер */
+ var srv=new H.Group();box(srv,Mt.dark,1.5,3.2,1.5,0,0,0);var leds=[];for(var q=0;q<5;q++){var l=box(srv,Mt.led,.9,.08,.04,0,.45+q*.55,.76);l.castShadow=false;leds.push(l)}srv.position.set(6.6,.75,3.4);S.add(srv);
+ /* кубики данных */
+ var cubes=[];for(var q=0;q<6;q++){var cb=new H.Mesh(U,Mt.gr);cb.scale.setScalar(.38);cb.castShadow=true;S.add(cb);cubes.push(cb)}
+ /* стопка монет: стоимость */
+ var coins=[];for(var q=0;q<10;q++){var cn=new H.Mesh(CY,Mt.coin);cn.scale.set(.75,.22,.75);cn.castShadow=true;S.add(cn);coins.push(cn)}
+ /* сотрудники приходят по одному */
+ function person(){var g=new H.Group(),b=new H.Group();g.add(b);var part=function(m,r,h,x,y){var p=new H.Group();p.position.set(x,y,0);var c=new H.Mesh(CY,m);c.scale.set(r,h,r);c.position.y=-h/2;c.castShadow=true;p.add(c);b.add(p);return p};
+  var lg=[part(Mt.pants,.11,.8,-.12,.84),part(Mt.pants,.11,.8,.12,.84)];var tr=new H.Mesh(CY,Mt.shirt);tr.scale.set(.24,.66,.18);tr.position.y=1.17;tr.castShadow=true;b.add(tr);var am=[part(Mt.shirt,.075,.6,-.32,1.45),part(Mt.shirt,.075,.6,.32,1.45)];
+  var hd=new H.Mesh(SP,Mt.skin);hd.scale.set(.15,.18,.16);hd.position.y=1.72;b.add(hd);g.scale.setScalar(1.05);S.add(g);g.lg=lg;g.am=am;g.b=b;return g}
+ var ppl=[0,1,2,3].map(function(){return person()});
+ var shirts=ppl.map(function(p){return p.b.children[1].material=Mt.shirt.clone()});
+ /* камера */
+ var cam=new H.OrthographicCamera(-1,1,1,-1,.1,400),vw=1,vh=1,st=$('ec3St');
+ function size(){var r=st.getBoundingClientRect();vw=Math.max(1,Math.round(r.width));vh=Math.max(1,Math.round(r.height));R.setPixelRatio(Math.min(devicePixelRatio||1,1.5));R.setSize(vw,vh,false)}
+ function shot(x){var s=(innerWidth<960?24:22.5),hh=s/2,hw=hh*vw/vh;cam.left=-hw;cam.right=hw;cam.top=hh;cam.bottom=-hh;var az=.72+Math.sin(x*.25)*.05,el=.62,d=80;cam.position.set(Math.sin(az)*Math.cos(el)*d,2.6+Math.sin(el)*d,Math.cos(az)*Math.cos(el)*d);cam.lookAt(0,1.8,-.4);cam.setViewOffset(vw,vh,innerWidth<960?0:vw*.03,0,vw,vh);cam.updateProjectionMatrix();cam.updateMatrixWorld()}
+ var tagEls=[0,1,2].map(function(){var d=document.createElement('div');d.className='ec3-tag h';d.innerHTML='<i></i><span></span>';$('ec3Tags').appendChild(d);return d}),v=new H.Vector3();
+ var TP=[[[3.4,3,-.8],[1.2,11.6,-1],[0,0,0]],[[4.4,4.2,-3.2],[6.6,4.6,3.4],[0,0,0]]];
+ var ca=new H.Color(),cb2=new H.Color(),PI=Math.PI;
+ /* m — режим, k — 0..1 переход от старого режима, x — время в режиме */
+ function frame(m,x,gt){var k=ez(x/1.3),from=1-m;
+  blocks.forEach(function(b,i){var a=A[i],c=B[i],p=m?k:1-k,stg=ez(cl((m?x:x)/1.3*1.4-(i%6)*.06));p=m?ez(cl(x/1.2-i*.035)):1-ez(cl(x/1.2-i*.035));
+   b.position.set(mix(a[0],c[0],p),mix(a[1],c[1],p)+mix(a[4],c[4],p)/2+Math.sin(p*PI)*1.6,mix(a[2],c[2],p));b.scale.set(mix(a[3],c[3],p),mix(a[4],c[4],p),mix(a[5],c[5],p));b.rotation.y=Math.sin(p*PI)*.5;
+   ca.copy(CA[a[6]]);cb2.copy(CB[c[6]]);b.material.color.copy(ca).lerp(cb2,p)});
+  var pA=m?1-k:k;lockM.opacity=pA*.95;locks.forEach(function(L){var b=blocks[L[1]];L[0].position.set(b.position.x,b.position.y+b.scale.y/2+.01,b.position.z);L[0].scale.set(b.scale.x/1.7*.92,b.scale.z/1.7*.92,1)});
+  cloud.scale.setScalar(Math.max(.001,pA));cloud.position.y=9.6+Math.sin(gt*1.2)*.25;
+  var pB=1-pA;srv.visible=pB>.02;srv.scale.set(1,Math.max(.001,pB),1);leds.forEach(function(l,i){l.visible=pB>.5&&Math.sin(gt*6+i*1.3)>-.2});
+  /* данные летят в облако или в свой сервер */
+  cubes.forEach(function(cb,i){var u=((gt*.45+i/6)%1),src=blocks[(i*5)%12].position;var dst=pA>.5?cloud.position:srv.position;var tx=pA>.5?dst.x:dst.x,ty=pA>.5?dst.y-.6:dst.y+2.6,tz=dst.z;
+   cb.position.set(mix(src.x,tx,ez(u)),mix(src.y+1,ty,ez(u))+Math.sin(u*PI)*(pA>.5?1:2.4),mix(src.z,tz,ez(u)));var s=.38*Math.sin(u*PI);cb.scale.setScalar(Math.max(.001,s*(k>.8||x>1.3?1:0)))});
+  /* сотрудники приходят, у готовой CRM каждый добавляет монету */
+  var arrived=0;ppl.forEach(function(p,i){var t0=1.6+i*1.05,u=cl((x-t0)/1),tx=-6.8+(i%2)*1.1,tz=1.2+Math.floor(i/2)*1.3;p.visible=x>t0-.05;p.position.set(mix(-9.5,tx,ez(u)),.75,mix(6.5,tz,ez(u)));p.rotation.y=u<1?-2.4:-.75;var s=Math.sin(gt*9)*.5*(u<1?1:0);p.lg[0].rotation.x=s;p.lg[1].rotation.x=-s;p.am[0].rotation.x=-s*.7;p.am[1].rotation.x=s*.7;if(u>=1)arrived++;shirts[i].color.copy(m?CB.mint:CA.w)});
+  var base=m?5:1,n=m?5:Math.min(9,1+arrived*2);coins.forEach(function(cn,i){var on=i<n;var tgt=.75+.11+i*.24;cn.visible=on;cn.material=m?Mt.coin:Mt.coinG;cn.position.set(-7.2,on?tgt:tgt+2,-1.2);if(on&&!m&&i>=1){var t1=1.6+Math.floor((i-1)/2)*1.05+1,pp=ez(cl((x-t1)/.35));cn.position.y=mix(tgt+2.5,tgt,pp);cn.visible=pp>0}});
+  shot(gt);if((fc++&1)===0)R.shadowMap.needsUpdate=true;R.render(S,cam);
+  var T=TP[m];tagEls.forEach(function(e,i){var vis=x>1.2+i*.35;e.classList.toggle('h',!vis);var key=m+'_'+i;if(e.dataset.k!==key){e.dataset.k=key;e.firstChild.innerHTML=ic(M[m].tags[i][0]);e.lastChild.textContent=M[m].tags[i][1]}var q=T[i];if(i===2){q=[-7.2,.75+.11+n*.24+.9,-1.2]}v.set(q[0],q[1],q[2]).project(cam);e.style.left=((v.x*.5+.5)*vw)+'px';e.style.top=((.5-v.y*.5)*vh)+'px'})}
+ size();addEventListener('resize',size);return {frame:frame}}
+
+var last=0,gt=0,started=false;
+function loop(now){requestAnimationFrame(loop);var d=Math.min(.1,(now-last)/1000);last=now;if(!seen||document.hidden)return;gt+=d;t+=d;
+ if(auto&&t>=D){setMode(1-mode)}$('ec3Pr').style.transform='scaleX('+(auto?Math.min(1,t/D):0)+')';if(world)world.frame(mode,t,gt)}
+function loadThree(cb){if(window.THREE)return cb();var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.async=true;s.onload=cb;document.head.appendChild(s)}
+function start(){if(started)return;started=true;loadThree(function(){setTimeout(function(){try{world=build()}catch(e){console.error(e);return}t=0;world.frame(mode,0,0);requestAnimationFrame(function(){root.classList.add('ready');last=performance.now();requestAnimationFrame(loop)})},0)})}
+function mount(){var ch=document.querySelector('.icorp-crm-v17 #choice'),pair=ch&&ch.querySelector('.comparison-pair');if(!pair)return false;pair.parentNode.insertBefore(root,pair.nextSibling);
+ oldBt=ch.querySelector('.comparison-card.custom [data-lead]');oldLn=ch.querySelector('.comparison-card:not(.custom) .compare-action a');text(0,true);
+ /* ручной выбор останавливает автопереключение, пока блок не уйдёт с экрана */
+ new IntersectionObserver(function(e){seen=e[0].isIntersecting;if(seen)start();else{auto=!still;t=0}},{rootMargin:'120px'}).observe(root);return true}
 var n=0;(function go(){if(!mount()&&++n<40)setTimeout(go,250)})();
+window.__ec3={seek:function(m,x){mode=m;text(m,true);t=x;gt=x;if(world)world.frame(m,x,x)}};
 })();
 </script>
