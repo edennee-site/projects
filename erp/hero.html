@@ -9,7 +9,8 @@
 :where(.ewh) button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ewh-bgw{position:absolute;left:-.04em;bottom:-.3em;font-size:15em;font-weight:600;line-height:1;color:#fff;opacity:.6;letter-spacing:-.02em;pointer-events:none;user-select:none}
 .ewh-stage{position:absolute;top:0;bottom:0;left:34%;right:0}
-.ewh-cv{position:absolute;inset:0}
+.ewh-cv{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.ewh-tags{opacity:0;transition:opacity .6s ease}.ewh.ready .ewh-tags{opacity:1}
 .ewh-stage::before{content:"";position:absolute;z-index:1;top:0;bottom:0;left:0;width:34%;background:linear-gradient(90deg,var(--bg) 0,var(--bg) 32%,rgba(242,243,242,.8) 60%,rgba(242,243,242,0) 100%);pointer-events:none}
 .ewh-cv canvas{width:100%;height:100%;display:block}
 .ewh-tags{position:absolute;inset:0;pointer-events:none}
@@ -77,7 +78,7 @@
 
 <section class="ewh" id="ewh">
  <div class="ewh-stage" id="ewhStage">
-  <div class="ewh-cv" aria-hidden="true"><canvas id="ewhGl"></canvas></div>
+  <div class="ewh-cv" id="ewhCv" aria-hidden="true"><canvas id="ewhGl"></canvas></div>
   <div class="ewh-tags" id="ewhTags"><div class="ewh-call hide" id="ewhCall" aria-live="polite"></div></div>
  </div>
  <div class="ewh-w">
@@ -94,7 +95,6 @@
  </div>
 </section>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
@@ -220,7 +220,7 @@ function build(){
  var KF=[[[-27.5,1,10],17,[-26.5,1,9],15.5],[[-20,1.5,1],18,[-16,2,-1],16],[[-14,1,1],17,[-4,1,1],17],[[19,1,-8.5],17,[21,1,-8],15.5],[[21,1,10],17,[21,1,13],20]];
  var tg=new H.Vector3(),tq=new H.Vector3(),vw=1,vh=1,mob=false;
  function shot(c,x){var k=KF[c],e=ez(x/ST[c].d);tg.set(k[0][0],k[0][1],k[0][2]).lerp(tq.set(k[2][0],k[2][1],k[2][2]),e);var s=mix(k[1],k[3],e);
-  var p=KF[(c+4)%5],tr=ez(x/.9);if(tr<1){tq.set(p[2][0],p[2][1],p[2][2]);tg.lerp(tq,1-tr);s=mix(p[3],s,tr)}
+  var p=KF[(c+4)%5],tr=c===0?1:ez(x/.9);if(tr<1){tq.set(p[2][0],p[2][1],p[2][2]);tg.lerp(tq,1-tr);s=mix(p[3],s,tr)}
   s*=mob?1.25:1.6;var hh=s/2,hw=hh*vw/vh;cam.left=-hw;cam.right=hw;cam.top=hh;cam.bottom=-hh;var d=120,el=.6,az=.72;
   cam.position.set(tg.x+Math.sin(az)*Math.cos(el)*d,tg.y+Math.sin(el)*d,tg.z+Math.cos(az)*Math.cos(el)*d);cam.lookAt(tg);
   if(mob)cam.setViewOffset(vw,vh,0,-vh*.06,vw,vh);else cam.setViewOffset(vw,vh,-vw*.03,-vh*.07,vw,vh);cam.updateProjectionMatrix();cam.updateMatrixWorld()}
@@ -283,13 +283,20 @@ function ui(){var s=ST[ch];
   [].forEach.call($('ewhSl').children,function(b,i){b.setAttribute('aria-current',i===ch);b.querySelector('i').style.transform='scaleX('+(i<ch?1:0)+')'})}
  $('ewhSl').children[ch].querySelector('i').style.transform='scaleX('+Math.min(1,t/s.d)+')'}
 /* плавно на 60 кадрах; если устройство не тянет, переходим на 30 и снижаем чёткость */
-var last=0,acc=0,fs=0,fn=0,STEP=0,slowN=0;
+var last=0,acc=0,fs=0,fn=0,STEP=0,slowN=0,looped=false,readyAt=0,cvEl=$('ewhCv');
 function loop(now){requestAnimationFrame(loop);var d=Math.min(.1,(now-last)/1000);last=now;if(!vis||document.hidden)return;acc+=d;if(acc<STEP)return;var dt=acc;acc=0;
  if(play&&world){fs+=dt;if(++fn===60){var a=fs/fn;if(STEP===0&&a>.024)STEP=1/30;else if(STEP&&a>.045)world.slow();fs=fn=0}}
  if(play){t+=dt;if(t>=ST[ch].d){ch=(ch+1)%ST.length;t=0;shown=-1}}
+ /* круг замыкается мягко: сцена гаснет в конце отгрузки и проявляется на приёмке */
+ if(readyAt&&now-readyAt>1000){var op=1;if(ch===4)op=cl((ST[4].d-t)/.5);else if(ch===0&&looped)op=cl(t/.6);if(ch===4&&t>ST[4].d-.5)looped=true;cvEl.style.transition='none';cvEl.style.opacity=op}
  if(world)world.frame(ch,t);ui()}
 pp();ui();
-function start(){if(world||!window.THREE)return;try{world=build()}catch(e){console.error(e)}if(still)t=4.6;requestAnimationFrame(loop)}
+/* three.js грузим только когда блок рядом с экраном, сцену строим в свободное время и плавно проявляем */
+var starting=false;
+function loadThree(cb){if(window.THREE)return cb();var s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.async=true;s.onload=cb;document.head.appendChild(s)}
+function idle(f){(window.requestIdleCallback||function(c){setTimeout(c,60)})(f,{timeout:800})}
+function start(){if(starting)return;starting=true;loadThree(function(){idle(function(){try{world=build()}catch(e){console.error(e);return}if(still)t=4.6;world.frame(ch,t);
+ requestAnimationFrame(function(){requestAnimationFrame(function(){$('ewhCv').style.opacity=1;$('ewh').classList.add('ready');last=readyAt=performance.now();requestAnimationFrame(loop)})})})})}
 new IntersectionObserver(function(e){vis=e[0].isIntersecting;if(vis)start()},{rootMargin:'100px'}).observe($('ewh'));
 window.__ewh={seek:function(c,x){play=false;pp();ch=c;t=x;shown=-1;if(world)world.frame(ch,t);ui()}};
 })();
