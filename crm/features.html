@@ -593,7 +593,7 @@ S[0]={L:6.8,init:function(r){var bd=q(r,'.bd');bd.style.position='relative';this
    /* карточку опускаем с того места, где она визуально находится, без скачка назад */
    var c=me.card,d=me.dd||[0,0],o=me.o;flip(all.filter(function(e){return e!==c}),this.bd,function(){col3.insertBefore(c,first)});
    var p2=pos(c,this.bd),ox=o[0]+d[0]-p2[0],oy=o[1]+d[1]-p2[1];c.style.transition='none';c.style.transform='translate('+ox+'px,'+oy+'px) rotate(-1.5deg) scale(1.03)';c.offsetWidth;
-   c.style.transition='transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .3s';c.style.transform='';c.classList.add('ecf-flash');
+   c.style.transition='transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .3s';c.style.transform='';c.style.position='relative';c.style.zIndex='4';setTimeout(function(){c.style.zIndex=''},520);c.classList.add('ecf-flash');
    setT(q(this.cols[1],'em'),'(8)');setT(q(this.cols[2],'em'),'(7)');setT(qa(this.cols[1],'.ch small span')[1],'1 900 000 000 сум');setT(qa(this.cols[2],'.ch small span')[1],'2 500 000 000 сум');
    var tg=q(this.card,'.etg');tg.textContent='КП отправлено';tg.className='etg ok'}],
   [2.4,function(){this.cur.classList.remove('on');this.zoom(q(this.r,'.pn'),1.55,.5,.42)}],
