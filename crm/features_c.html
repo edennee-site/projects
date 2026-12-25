@@ -91,9 +91,12 @@ var S=[];
 S[0]={L:6.8,init:function(r){var bd=q(r,'.bd');bd.style.position='relative';this.bd=bd;this.cur=cursor(bd);this.card=q(r,'.cd.sel');this.cols=qa(r,'.col');var o=pos(this.card,bd);this.o=o;this.cur.style.transform='translate('+(o[0]+this.card.offsetWidth+120)+'px,'+(o[1]+260)+'px)'},
  ev:[[.05,function(){this.zoom(q(this.r,'.bd'),1.45,.62,.3)}],
   [.45,function(){this.cur.classList.add('on','gl');this.cur.style.transform='translate('+(this.o[0]+this.card.offsetWidth*.7)+'px,'+(this.o[1]+60)+'px)'}],
-  [1.0,function(){this.cur.classList.remove('gl');this.card.classList.add('ecf-lift');this.cur.classList.add('dn')}],
+  [1.0,function(){this.cur.classList.remove('gl');this.card.classList.add('ecf-lift');this.cur.classList.add('dn');this.tp=pos(q(this.cols[2],'.cd'),this.bd);this.dd=[0,0]}],
   [2.05,function(r){var me=this,col3=this.cols[2],first=q(col3,'.cd'),all=qa(r,'.cd');this.cur.classList.remove('dn');this.card.classList.remove('ecf-lift');
-   flip(all,this.bd,function(){me.card.style.transform='';col3.insertBefore(me.card,first)});me.card.classList.add('ecf-flash');
+   /* карточку опускаем с того места, где она визуально находится, без скачка назад */
+   var c=me.card,d=me.dd||[0,0],o=me.o;flip(all.filter(function(e){return e!==c}),this.bd,function(){col3.insertBefore(c,first)});
+   var p2=pos(c,this.bd),ox=o[0]+d[0]-p2[0],oy=o[1]+d[1]-p2[1];c.style.transition='none';c.style.transform='translate('+ox+'px,'+oy+'px) rotate(-1.5deg) scale(1.03)';c.offsetWidth;
+   c.style.transition='transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .3s';c.style.transform='';c.classList.add('ecf-flash');
    setT(q(this.cols[1],'em'),'(8)');setT(q(this.cols[2],'em'),'(7)');setT(qa(this.cols[1],'.ch small span')[1],'1 900 000 000 сум');setT(qa(this.cols[2],'.ch small span')[1],'2 500 000 000 сум');
    var tg=q(this.card,'.etg');tg.textContent='КП отправлено';tg.className='etg ok'}],
   [2.4,function(){this.cur.classList.remove('on');this.zoom(q(this.r,'.pn'),1.55,.5,.42)}],
@@ -101,7 +104,7 @@ S[0]={L:6.8,init:function(r){var bd=q(r,'.bd');bd.style.position='relative';this
   [3.2,function(r){var tl=q(r,'.tl'),h=q(tl,'h5'),d=document.createElement('div');var f=q(tl,'div');d.innerHTML=f.innerHTML;d.className='ecf-in ecf-hl';var sp2=q(d,'span');if(sp2)sp2.innerHTML=svg('doc',14);q(d,'p').innerHTML='КП отправлено клиенту<em>Только что</em>';tl.insertBefore(d,h.nextSibling)}],
   [3.6,function(r){var n=q(r,'.nx');n.classList.add('ecf-flash');setT(q(n,'b'),'Ждём ответ по КП');var s=q(n,'span');if(s)s.lastChild.textContent='Напоминание завтра, 10:00'}],
   [4.7,function(){this.zoom(null,1)}]],
- tick:function(r,t){if(t>1.0&&t<2.05){var k=ez((t-1.05)/.95),f=q(this.cols[2],'.cd'),tp=pos(f,this.bd),dx=(tp[0]-this.o[0])*k,dy=(tp[1]-this.o[1])*k;this.card.style.transform='translate('+dx+'px,'+dy+'px) rotate(-1.5deg) scale(1.03)';this.cur.style.transform='translate('+(this.o[0]+this.card.offsetWidth*.7+dx)+'px,'+(this.o[1]+60+dy)+'px)'}}};
+ tick:function(r,t){if(t>1.0&&t<2.05&&this.tp){var u=Math.min(1,(t-1.0)/.22),k=ez(Math.max(0,Math.min(1,(t-1.12)/.85))),tp=this.tp,dx=(tp[0]-this.o[0])*k,dy=(tp[1]-this.o[1])*k;this.dd=[dx,dy];this.card.style.transition='box-shadow .25s';this.card.style.transform='translate('+dx+'px,'+dy+'px) rotate('+(-1.5*u)+'deg) scale('+(1+.03*u)+')';this.cur.style.transform='translate('+(this.o[0]+this.card.offsetWidth*.7+dx)+'px,'+(this.o[1]+60+dy)+'px)'}}};
 
 /* 2. Телефония */
 S[1]={L:7,init:function(r){var me=this;this.kb=qa(r,'.k .v b');this.kv=this.kb.map(function(b){return parseInt(b.textContent,10)});this.kb.forEach(function(b){b.textContent='0'});
