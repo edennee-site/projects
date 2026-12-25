@@ -69,7 +69,9 @@
  .ewh-steps{order:-1;width:100%;margin:0 0 .6em}
  .ewh-sl{gap:.4em}.ewh-sl button{font-size:.66em}
 }
-@media (max-width:639px){.ewh{padding-top:64px}}
+/* отступ под фиксированную шапку сайта: 66px на десктопе, 118px на мобильном */
+@media (min-width:960px){.ewh{padding-top:66px}.ewh-stage{top:66px}}
+@media (max-width:959px){.ewh{padding-top:118px}.ewh .ewh-tx{padding-top:1.4em}}
 @media (prefers-reduced-motion:reduce){.ewh *{animation:none!important;transition:none!important}}
 </style>
 
