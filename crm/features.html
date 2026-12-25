@@ -553,11 +553,12 @@ ready(function(){var sec=document.querySelector('.icorp-crm-v17 #flow');if(!sec)
  new MutationObserver(function(){var a=active();if(a!==cur){cur=a;t0=performance.now();play()}}).observe(sec.querySelector('.flow9-tabs'),{attributes:true,subtree:true,attributeFilter:['aria-pressed']});
  /* ручной клик останавливает автопрокрутку до ухода блока с экрана */
  sec.addEventListener('click',function(e){if(!e.isTrusted)return;if(e.target.closest('.flow9-tabs button,[data-flow-next]')){auto=false;tabs.forEach(function(b){b.querySelector('.efl-pr').classList.remove('on')})}},true);
- new IntersectionObserver(function(en){seen=en[0].isIntersecting;if(!seen){auto=true}else{t0=performance.now()}},{threshold:.25}).observe(sec);
- cur=active();
- (function loop(now){requestAnimationFrame(loop);var a=active();tabs.forEach(function(b,i){var p=b.querySelector('.efl-pr');p.classList.toggle('on',auto&&i===a);if(i===a&&auto)p.firstChild.style.transform='scaleX('+Math.min(1,(now-t0)/D)+')'});
-  if(!auto||!seen||document.hidden){t0=now-Math.min(now-t0,D*.999)*(auto&&seen?1:0)-(auto?0:0);return}
-  if(now-t0>=D){t0=now;tabs[(a+1)%tabs.length].click()}})(performance.now());
+ cur=active();var was=false;
+ (function loop(){requestAnimationFrame(loop);var now=performance.now(),r=sec.getBoundingClientRect(),vis=!document.hidden&&r.top<innerHeight*.7&&r.bottom>innerHeight*.3;
+  /* блок ушёл с экрана: автопрокрутка снова включится, когда вернётесь */
+  if(!vis){if(was)auto=true;was=false;t0=now}else if(!was){was=true;t0=now}
+  if(!auto)t0=now;var a=active();tabs.forEach(function(b,i){var p=b.querySelector('.efl-pr');p.classList.toggle('on',auto&&vis&&i===a);if(i===a)p.firstChild.style.transform='scaleX('+Math.min(1,(now-t0)/D).toFixed(3)+')'});
+  if(vis&&auto&&now-t0>=D){t0=now;tabs[(a+1)%tabs.length].click()}})();
 });
 /* блок «Когда нужна CRM»: вместо галочек смысловые иконки */
 ready(function(){var L=document.querySelectorAll('.icorp-crm-v17 #when .need-list article>span');var N=['db','plug','coin','flow','srv'];
