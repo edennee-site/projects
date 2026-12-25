@@ -63,7 +63,9 @@
 
 /* панель клиента справа */
 .ecr-pn{width:26em;flex:none;margin:1em 1em 1em 0;background:#fff;border-radius:1.3em;padding:1.5em 1.5em 1.4em;display:flex;flex-direction:column;position:relative}
-.ecr-pe{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#B5BCB9;transition:opacity .4s}
+.ecr-pe{position:absolute;inset:0;padding:1.5em 1.5em 1.4em;display:flex;flex-direction:column;transition:opacity .4s,transform .5s}
+.ecr-pn.on .ecr-pe{transform:translateY(-.6em);pointer-events:none}
+.ecr-cd.sel{box-shadow:0 0 0 2px #9ED9C4}
 .ecr-pc{display:flex;flex-direction:column;flex:1;opacity:0;transform:translateY(.6em);transition:opacity .5s,transform .5s}
 .ecr-pn.on .ecr-pc{opacity:1;transform:none}.ecr-pn.on .ecr-pe{opacity:0}
 .ecr-ph{display:flex;align-items:center;gap:1em}
@@ -235,7 +237,15 @@
      <div class="ecr-bd" id="ecrBd"><div class="ecr-dl" id="ecrDl"></div><div class="ecr-f ecr-as" id="ecrAs"></div><div class="ecr-cur" id="ecrCur"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6.2 1.6L10 19z" fill="#1F2523" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg></div></div>
     </div>
     <div class="ecr-pn" id="ecrPn">
-     <div class="ecr-pe">Выберите сделку</div>
+     <div class="ecr-pe">
+      <div class="ecr-ph"><i>НЭ</i><div><b>Навои Энерго</b><small>ООО · Энергетика · Навои</small></div></div>
+      <div class="ecr-pg"><span class="on">Заявка</span><span class="on">В работе</span><span>Счёт</span><span>Оплата</span></div>
+      <div class="ecr-in"><div><small>Бюджет</small><b>560 000 000 сум</b></div><div><small>Ответственный</small><b>Дилноза Р.</b></div><div><small>Контакт</small><b>Рустам Алиев</b></div><div><small>Источник</small><b>Звонок</b></div></div>
+      <div class="ecr-hl">История клиента</div>
+      <div class="ecr-hi"><div class="ecr-it on"><i>IPH</i><div><b>Входящий звонок, 4 мин</b><small>сегодня, 10:12</small></div></div><div class="ecr-it on"><i>ITG</i><div><b>Сообщение в Telegram</b><small>вчера, 18:02</small></div></div><div class="ecr-it on"><i>ITK</i><div><b>Задача: отправить КП</b><small>срок: 20 декабря</small></div></div></div>
+      <div class="ecr-nx"><small>Следующий шаг</small><b>Встреча в офисе клиента</b></div>
+      <div class="ecr-pb"><span>IPH2Позвонить</span><span>ISNСчёт</span></div>
+     </div>
      <div class="ecr-pc">
       <div class="ecr-ph"><i>АМ</i><div><b>Андижан Мебель</b><small>ООО · Производство · Андижан</small></div></div>
       <div class="ecr-pg" id="ecrPg"><span>Заявка</span><span>В работе</span><span>Счёт</span><span>Оплата</span></div>
@@ -290,6 +300,7 @@ var cl=function(x,a,b){a=a||0;b=b==null?1:b;return Math.min(b,Math.max(a,x))},ez
 var AV={'А':'#7FB79F','Д':'#8B93D6','М':'#C49A78'};
 $('ecrSb').innerHTML='<i class="lg">'+ic('logo')+'</i>'+['home','deal','users','bld','task','chart','bolt'].map(function(n,i){return '<i'+(i===1?' class="on"':'')+'>'+ic(n)+'</i>'}).join('')+'<i class="st">'+ic('sun')+'</i>';
 $('ecrB1').innerHTML=ic('doc')+'Отчёт';$('ecrB2').innerHTML=ic('plus')+'Сделка';
+var pe=document.querySelector('#ecr .ecr-pe');pe.innerHTML=pe.innerHTML.replace('IPH2',ic('phone')).replace('ISN',ic('send')).replace('IPH',ic('phone')).replace('ITG',ic('tg')).replace('ITK',ic('task'));
 $('ecrPb').innerHTML='<span>'+ic('phone')+'Позвонить</span><span>'+ic('send')+'Счёт</span>';
 var COLS=[['Новые заявки',12,'1 280 000 000 сум'],['В работе',9,'2 460 000 000 сум'],['Счёт',6,'1 940 000 000 сум']];
 var CARDS=[[['Ташкент Строй Групп','Строительство','В срок','','2 дня на этапе','250 000 000 сум','А'],['УзТорг Сервис','Дистрибуция','Ждёт ответа','a','5 дней на этапе','180 000 000 сум','М'],['Бухара Агротех','Агро','В срок','','1 день на этапе','320 000 000 сум','А']],
@@ -360,7 +371,7 @@ function render(c,x){
  var kc=c===4?(x-1.3)/1.1:-1,ox=dx+dw/2,oy=dy2+dl.offsetHeight/2,emp=parseFloat(getComputedStyle(bd).fontSize);
  CF.forEach(function(p){var e=p[0];if(kc<0||kc>1){e.style.opacity=0;return}var r=ez(kc)*p[2]*emp*2.2;e.style.opacity=1-kc;e.style.transform='translate('+(ox+Math.cos(p[1])*r)+'px,'+(oy+Math.sin(p[1])*r*.7+kc*kc*emp*3)+'px) rotate('+(kc*360)+'deg)'});
  /* панель клиента */
- $('ecrPn').classList.toggle('on',on);
+ $('ecrPn').classList.toggle('on',on);if(stat[5])stat[5].classList.toggle('sel',!on);
  his.forEach(function(h,i){var q=HI[i];h.classList.toggle('on',c>q[3]||(c===q[3]&&x>q[4]))});
  var pn=c<3?1:c===3?col+1:(won?4:3);pgs.forEach(function(s,i){s.classList.toggle('on',i<pn)});
  var rs=c>1||(c===1&&x>2.7);setT($('ecrRs'),rs?'Дилноза Р.':'не назначен');$('ecrRs').classList.toggle('new',c===1&&x>2.7);
