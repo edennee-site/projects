@@ -1,4 +1,4 @@
-<!-- iCORP · CRM · часть 3 из 3: анимации вкладок «Что умеет CRM», иконки и параллакс в «Когда нужна CRM», автопрокрутка «Путь заявки». Все три блока нужны вместе. -->
+<!-- iCORP · CRM · часть 3 из 3: анимации вкладок, иконки и параллакс в «Когда нужна CRM», автопрокрутка «Путь заявки». Все три блока нужны вместе. -->
 <script>
 (function(){
 var tpl=null;
@@ -84,7 +84,7 @@ S[0]={L:6.8,init:function(r){var bd=q(r,'.bd');bd.style.position='relative';this
   [2.05,function(r){var me=this,col3=this.cols[2],first=q(col3,'.cd'),all=qa(r,'.cd');this.cur.classList.remove('dn');this.card.classList.remove('ecf-lift');
    flip(all,this.bd,function(){me.card.style.transform='';col3.insertBefore(me.card,first)});me.card.classList.add('ecf-flash');
    setT(q(this.cols[1],'em'),'(8)');setT(q(this.cols[2],'em'),'(7)');setT(qa(this.cols[1],'.ch small span')[1],'1 900 000 000 сум');setT(qa(this.cols[2],'.ch small span')[1],'2 500 000 000 сум');
-   var tg=q(this.card,'.tg');tg.textContent='КП отправлено';tg.className='tg ok'}],
+   var tg=q(this.card,'.etg');tg.textContent='КП отправлено';tg.className='etg ok'}],
   [2.4,function(){this.cur.classList.remove('on');this.zoom(q(this.r,'.pn'),1.55,.5,.42)}],
   [2.9,function(r){var s=qa(r,'.stg i');if(s[2])s[2].classList.add('d')}],
   [3.2,function(r){var tl=q(r,'.tl'),h=q(tl,'h5'),d=document.createElement('div');var f=q(tl,'div');d.innerHTML=f.innerHTML;d.className='ecf-in ecf-hl';var sp2=q(d,'span');if(sp2)sp2.innerHTML=svg('doc',14);q(d,'p').innerHTML='КП отправлено клиенту<em>Только что</em>';tl.insertBefore(d,h.nextSibling)}],
@@ -160,7 +160,7 @@ S[5]={L:7,init:function(r){this.kb=qa(r,'.kp .v b');this.kt=this.kb.map(function
 
 /* 7. Роли и доступ */
 S[6]={L:7,init:function(r){this.rows=qa(r,'table tr').slice(1);this.save=q(r,'.tp .bt.g');this.sm=q(r,'.tp small');this.us=qa(r,'.us');this.lg0=qa(r,'.pn.r .lg')[0]},
- cell:function(ri,ci,st){var c=qa(this.rows[ri],'.tg')[ci];if(c)c.className='tg '+st+' ecf-tg-pop'},
+ cell:function(ri,ci,st){var c=qa(this.rows[ri],'.etg')[ci];if(c)c.className='etg '+st+' ecf-tg-pop'},
  ev:[[.05,function(){this.zoom(q(this.r,'table'),1.45,.35,.6)}],[.6,function(){this.cell(5,0,'on');setT(qa(this.rows[5],'small')[0],'Только просмотр')}],[1.1,function(){this.cell(4,0,'on');setT(qa(this.rows[4],'small')[0],'Все отделы')}],[1.6,function(){this.cell(1,4,'off')}],
   [2.2,function(){this.zoom(q(this.r,'.tp'),1.6,.75,.5)}],[2.7,function(){this.save.classList.add('ecf-press')}],[2.95,function(){this.save.classList.remove('ecf-press');this.save.textContent='Сохранено ✓';this.save.classList.add('ecf-flash');setT(this.sm,'8 сотрудников · изменено только что')}],
   [3.5,function(){this.zoom(q(this.r,'.pn.r'),1.5,.5,.6)}],[3.8,function(){var d=this.lg0.cloneNode(true);d.classList.remove('wr');d.classList.add('ecf-in','ecf-hl');q(d,'div').innerHTML='Дилшод изменил права роли «Менеджер продаж»<small>Только что</small>';this.lg0.parentNode.insertBefore(d,this.lg0)}],

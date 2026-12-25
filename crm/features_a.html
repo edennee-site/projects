@@ -1,4 +1,4 @@
-<!-- iCORP · CRM · блок «Что умеет CRM», часть 1 из 3: стили живых интерфейсов. Все три блока нужны вместе. -->
+<!-- iCORP · CRM · часть 1 из 3: стили живых интерфейсов во вкладках «Что умеет CRM». Все три блока нужны вместе. -->
 <style>
 #allrecords #features .ecf1 *{box-sizing:border-box;margin:0;padding:0}
 #allrecords #features .ecf1 .ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -27,7 +27,7 @@
 #allrecords #features .ecf1 .cd h4{font-size:13.5px;font-weight:600;display:flex;justify-content:space-between;line-height:1.25}
 #allrecords #features .ecf1 .cd h4 svg{color:#B4B8B5}
 #allrecords #features .ecf1 .cd .r{display:flex;align-items:center;gap:7px;font-size:12px;color:#7D827F}
-#allrecords #features .ecf1 .tg{align-self:flex-start;font-size:11px;font-weight:500;padding:3px 9px;border-radius:7px}
+#allrecords #features .ecf1 .etg{align-self:flex-start;font-size:11px;font-weight:500;padding:3px 9px;border-radius:7px}
 #allrecords #features .ecf1 .ok{background:#E3F6EE;color:#0C8A6C}
 #allrecords #features .ecf1 .at{background:#FBEFE3;color:#B4621B}
 #allrecords #features .ecf1 .rk{background:#FBE7E7;color:#C0443C}
@@ -361,12 +361,12 @@ box-shadow:inset -12px -16px 30px rgba(6,60,46,.35),inset 10px 12px 24px rgba(25
 #allrecords #features .ecf7 td .m{display:flex;align-items:center;gap:11px}
 #allrecords #features .ecf7 td .m i{width:32px;height:32px;border-radius:10px;background:#1D2522;color:#0ED0A2;display:flex;align-items:center;justify-content:center}
 #allrecords #features .ecf7 td .m small{display:block;font-size:11.5px;color:#6E7C77}
-#allrecords #features .ecf7 .tg{display:inline-block;width:38px;height:22px;border-radius:11px;background:#2A3430;position:relative;vertical-align:middle}
-#allrecords #features .ecf7 .tg::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#6E7C77}
-#allrecords #features .ecf7 .tg.on{background:#0EB18A}
-#allrecords #features .ecf7 .tg.on::after{left:19px;background:#fff}
-#allrecords #features .ecf7 .tg.pt{background:rgba(240,166,59,.25)}
-#allrecords #features .ecf7 .tg.pt::after{left:11px;background:#F0A63B}
+#allrecords #features .ecf7 .etg{display:inline-block;width:38px;height:22px;border-radius:11px;background:#2A3430;position:relative;vertical-align:middle}
+#allrecords #features .ecf7 .etg::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#6E7C77}
+#allrecords #features .ecf7 .etg.on{background:#0EB18A}
+#allrecords #features .ecf7 .etg.on::after{left:19px;background:#fff}
+#allrecords #features .ecf7 .etg.pt{background:rgba(240,166,59,.25)}
+#allrecords #features .ecf7 .etg.pt::after{left:11px;background:#F0A63B}
 #allrecords #features .ecf7 .lgd{display:flex;gap:18px;font-size:12px;color:#7F8D88;align-items:center}
 #allrecords #features .ecf7 .lgd span{display:flex;align-items:center;gap:7px}
 #allrecords #features .ecf7 .r{width:290px;padding:18px;display:flex;flex-direction:column;gap:14px}
@@ -410,11 +410,17 @@ box-shadow:inset -12px -16px 30px rgba(6,60,46,.35),inset 10px 12px 24px rgba(25
 #allrecords .ecf-sc .ecf-done{background:#E8F8F2!important;color:#0C6F58!important;display:inline-flex;align-items:center;gap:6px}
 #allrecords .ecf-sc .ecf-typing::after{content:"";display:inline-block;width:1px;height:1.1em;background:#1B1D1C;margin-left:2px;vertical-align:middle;animation:ecfBl 1s steps(1) infinite}
 @keyframes ecfBl{50%{opacity:0}}
-#allrecords .ecf7 .tg,#allrecords .ecf7 .tg::after{transition:all .35s cubic-bezier(.3,1.4,.5,1)}
+#allrecords .ecf7 .etg,#allrecords .ecf7 .etg::after{transition:all .35s cubic-bezier(.3,1.4,.5,1)}
 #allrecords .ecf7 .ecf-tg-pop{animation:ecfFl 1s ease}
 #allrecords .ecf4 .c{transition:box-shadow .4s}
 #allrecords .ecf2 .k .v{border-radius:8px}
 #allrecords #features .ecf5 h1{margin-top:46px}
+/* стили сайта для заголовков, текста и таблиц не должны влиять на интерфейсы */
+#allrecords #features :where(.ecf-sc) :is(h1,h2,h3,h4,h5,h6){font-weight:revert;line-height:revert;letter-spacing:revert;font-size:revert;color:revert}
+#allrecords #features :where(.ecf-sc) :is(h1,h2) span{color:revert}
+#allrecords #features :where(.ecf-sc) p{color:revert}
+#allrecords #features :where(.ecf-sc) table{border-collapse:revert;text-align:revert;width:revert;table-layout:revert}
+#allrecords #features :where(.ecf-sc) :is(th,td){padding:revert;border:revert;vertical-align:revert;overflow-wrap:revert;background:revert;color:revert;width:revert;font-weight:revert}
 #allrecords #features .ecf-sc .w{line-height:normal}
 
 </style>
